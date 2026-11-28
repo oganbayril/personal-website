@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ogan Bayril – Junior data analyst</title>
-  <meta name="description" content="Ogan Bayril, junior data analyst in İzmir. I take projects from raw data to something you can click: collect, clean, analyze, deploy.">
+  <meta name="description" content="Ogan Bayril, data analyst in İzmir. I take projects from raw data to something you can click: collect, clean, analyze, deploy, and say what the data can't.">
   <link rel="canonical" href="https://oganbayril.com/">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
@@ -18,7 +18,7 @@
   <meta property="og:site_name" content="Ogan Bayril">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Ogan Bayril – Junior data analyst">
-  <meta property="og:description" content="Ogan Bayril, junior data analyst in İzmir. I take projects from raw data to something you can click: collect, clean, analyze, deploy.">
+  <meta property="og:description" content="Ogan Bayril, data analyst in İzmir. I take projects from raw data to something you can click: collect, clean, analyze, deploy, and say what the data can't.">
   <meta property="og:url" content="https://oganbayril.com/">
   <meta property="og:image" content="https://oganbayril.com/og-image-v2.png">
   <meta property="og:image:width" content="1200">
@@ -58,8 +58,8 @@
     <div class="wrap">
       <section class="hero" aria-labelledby="hero-heading">
         <div class="hero-main">
-          <p class="kicker">Junior data analyst · <span lang="tr">İzmir</span></p>
-          <h1 id="hero-heading"><span class="visually-hidden">Ogan Bayril, junior data analyst: </span>I take projects from raw data to something you can <em>click.</em></h1>
+          <p class="kicker">Data analyst · <span lang="tr">İzmir</span></p>
+          <h1 id="hero-heading"><span class="visually-hidden">Ogan Bayril, data analyst: </span>I take projects from raw data to something you can <em>click.</em></h1>
         </div>
         <div class="hero-aside">
           <p>Self-taught, Python since 2022. I like messy, real-world data and taking projects end to end: collect, clean, analyze, deploy, and write down what the data can't tell you.</p>
@@ -118,17 +118,67 @@
         <p class="work-more"><a href="/projects">All projects →</a></p>
       </section>
 
+      <!-- WORK / TESTIMONIALS: hidden until there is real freelance or volunteer work.
+           To show it, delete this comment's first and last lines. Use only real quotes,
+           in the person's own words, with their permission and their real name and role.
+           Never invent or paraphrase one. Styles are ready in style.css (".testimonials").
+      <section class="testimonials" aria-labelledby="testimonials-heading">
+        <h2 class="kicker" id="testimonials-heading">Work</h2>
+        <ul class="testimonial-list">
+          <li>
+            <figure class="testimonial">
+              <blockquote><p>THEIR WORDS, QUOTED EXACTLY.</p></blockquote>
+              <figcaption><span class="testimonial-name">FULL NAME</span>, ROLE, ORGANISATION. <a href="/projects/SLUG">WHAT I BUILT FOR THEM</a></figcaption>
+            </figure>
+          </li>
+        </ul>
+      </section>
+      -->
+
       <section class="how" aria-labelledby="how-heading">
         <h2 class="kicker" id="how-heading">How I work</h2>
-        <div class="how-grid">
-          <p class="how-block">Collect.<br>Clean.<br>Analyze.</p>
-          <p class="how-block">Deploy.<br>Say what the data can't<span class="stop">.</span></p>
-          <p class="how-tools">Python, SQL, Pandas, scikit-learn, XGBoost, Power BI, Plotly, Streamlit, FastAPI, Git.</p>
-        </div>
+        <ol class="how-list">
+          <li>
+            <p class="how-step">Collect</p>
+            <div>
+              <p class="how-practice">I collect politely, from the source.</p>
+              <p class="how-where">The <a href="/projects/germany-real-estate-predictor">real-estate</a> scraper follows robots.txt and waits two to four minutes between requests; the <a href="/projects/eu-energy-transition">energy panel</a> comes straight from the Eurostat REST API.</p>
+            </div>
+          </li>
+          <li>
+            <p class="how-step">Clean</p>
+            <div>
+              <p class="how-practice">I log data problems instead of smoothing them.</p>
+              <p class="how-where">Suspicious series on the <a href="/projects/typical-vs-average-income">income map</a> (Slovakia, North Macedonia, Türkiye) are logged, and every data-quality decision on the <a href="/projects/food-housing-spending">food and housing map</a> is written down with its reason.</p>
+            </div>
+          </li>
+          <li>
+            <p class="how-step">Analyze</p>
+            <div>
+              <p class="how-practice">I put the uncertainty on the page.</p>
+              <p class="how-where">The <a href="/projects/typical-vs-average-income">income map</a> compares Eurostat and OECD on 433 country-years (95% within ±0.03) and flags countries whose colour tier could change with the source.</p>
+            </div>
+          </li>
+          <li>
+            <p class="how-step">Deploy</p>
+            <div>
+              <p class="how-practice">I test and guard what goes live.</p>
+              <p class="how-where">The <a href="/projects/germany-real-estate-predictor">real-estate service</a> runs CI with ruff, pytest and pip-audit (130 tests), and its weekly retraining only switches models when one is clearly better.</p>
+            </div>
+          </li>
+          <li>
+            <p class="how-step">Say what the data can't</p>
+            <div>
+              <p class="how-practice">I write the limits down<span class="stop">.</span></p>
+              <p class="how-where">The real-estate demo's model card lists what the model can't see (condition, year built, balcony, photos); the <a href="/projects/food-housing-spending">food and housing map</a> says it measures spending, not affordability.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="how-tools">Python, SQL, Pandas, scikit-learn, XGBoost, Power BI, Plotly, Streamlit, FastAPI, Git.</p>
       </section>
 
       <div class="closing">
-        <p>Looking for remote junior data analyst roles with CET overlap. <a href="/contact">ogan@oganbayril.com</a></p>
+        <p>Open to data analyst roles: remote with CET overlap, or on-site and hybrid in <span lang="tr">İzmir</span>. <a href="/contact">ogan@oganbayril.com</a></p>
       </div>
     </div>
   </main>

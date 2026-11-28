@@ -440,14 +440,26 @@ main.home { padding-top: 0; }
 
 /* "How I work" */
 .how { border-top: 2px solid var(--ink); margin-top: 4rem; padding-top: 1.5rem; }
-.how-grid { display: grid; gap: 1.5rem 2rem; }
-.how-block { font: 400 1.875rem/1.2 var(--serif); letter-spacing: -.01em; color: var(--ink); margin: 0; }
-.how-block .stop { color: var(--accent); }
+/* Each step: the step name, then a concrete practice and where it shows up. */
+.how-list { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+.how-list li { display: grid; gap: .25rem 2rem; padding-block: 1.25rem; border-top: 1px solid var(--rule-soft); }
+.how-list li:first-child { border-top: 0; padding-top: .25rem; }
+.how-step { font: 600 .8125rem/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; padding-top: .35rem; }
+.how-practice { font: 400 clamp(1.375rem, 1.1rem + 1vw, 1.75rem)/1.2 var(--serif); letter-spacing: -.01em; color: var(--ink); margin: 0 0 .4rem; }
+.how-practice .stop { color: var(--accent); }
+.how-where { margin: 0; max-width: 44rem; }
 .how-tools { color: var(--muted); font-size: .95rem; margin: 0; }
-@media (min-width: 40rem) {
-  .how-grid { grid-template-columns: 1fr 1fr; }
-  .how-tools { grid-column: 1 / -1; }
+@media (min-width: 48rem) {
+  .how-list li { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); }
 }
+
+/* Work / testimonials (commented out in index.html until there is real work to show). */
+.testimonials { border-top: 2px solid var(--ink); margin-top: 4rem; padding-top: 1.5rem; }
+.testimonial-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; }
+.testimonial { margin: 0; }
+.testimonial blockquote { margin: 0 0 .75rem; font: 400 1.5rem/1.35 var(--serif); color: var(--ink); }
+.testimonial figcaption { color: var(--muted); font-size: .95rem; }
+.testimonial-name { color: var(--ink); font-weight: 600; }
 
 /* Closing line */
 .closing {
