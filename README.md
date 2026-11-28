@@ -11,7 +11,8 @@ public/                     what the site serves (= /srv/oganbayril on the serve
   index.html                /
   projects.html             /projects
   projects/<slug>.html      /projects/<slug>
-  cv.html                   /cv          (+ cv.pdf, which you add)
+  cv.html                   /cv          (mirrors the English PDF)
+  Ogan_Bayril_CV_EN_analyst.pdf, Ogan_Bayril_CV_TR_analyst.pdf   the CVs linked as "CV (English)" / "CV (Türkçe)"
   contact.html              /contact
   404.html                  shown for any unknown path
   assets/css/style.css      all styles; @font-face, then colour tokens (light + dark)
@@ -70,7 +71,8 @@ grep -rn TODO public
 
 Still to provide:
 
-- Bio and one-line pitch (`index.html`), CV content (`cv.html`) and `public/cv.pdf`.
+- When the CVs change: replace the two PDFs in `public/` and copy the English text into `cv.html`.
+  The ML-ordered variants live in `cv-variants/` (git-ignored, not deployed).
 - Per project: summary, question, result, tools, screenshot (`projects/*.html`
   and the rows in `projects.html`).
   Screenshots go in `public/assets/img/projects/<slug>.png`, ideally 16:10

@@ -58,20 +58,23 @@
     <div class="wrap cv">
       <div class="cv-header">
         <h1>Ogan Bayril</h1>
-        <a class="button no-print" href="/cv.pdf" download>Download PDF</a>
+        <div class="cv-downloads no-print">
+          <a class="button" href="/Ogan_Bayril_CV_EN_analyst.pdf" download="Ogan_Bayril_CV_EN.pdf" type="application/pdf">CV (English)</a>
+          <a class="button" href="/Ogan_Bayril_CV_TR_analyst.pdf" download="Ogan_Bayril_CV_TR.pdf" type="application/pdf" hreflang="tr" lang="tr">CV (Türkçe)</a>
+        </div>
       </div>
-      <p class="muted no-print">The same content as the PDF. <a href="/cv.pdf">Open cv.pdf</a></p>
+      <p class="muted no-print">The same content as the English PDF. The Turkish PDF has the same content in Turkish.</p>
 
-      <p class="cv-tagline"><strong>Junior Data Analyst</strong> | Python · SQL · Pandas · scikit-learn · XGBoost · Power BI · Plotly · Streamlit · FastAPI · Git</p>
+      <p class="cv-tagline"><strong>Junior Data Analyst</strong> | Python · SQL · Pandas · Power BI</p>
       <p class="cv-meta">Based in İzmir, Turkey (UTC+3) · Remote, overlap with CET hours<br>
         <a href="mailto:ogan@oganbayril.com">ogan@oganbayril.com</a> · <a href="/">oganbayril.com</a> · <a href="https://www.linkedin.com/in/ogan-bayril" rel="me">linkedin.com/in/ogan-bayril</a> · <a href="https://github.com/oganbayril">github.com/oganbayril</a></p>
 
       <h2>Summary</h2>
-      <p>Self-taught junior data analyst (Python since 2022) who takes projects end to end: data collection and cleaning, analysis and modelling, then a deployed dashboard, map or API. Recent work includes a live ML price-estimation service, an interactive Eurostat/OECD income map, a Power BI energy dashboard and a Streamlit asylum-data dashboard.</p>
+      <p>Self-taught junior data analyst who has been learning data analysis and programming independently since 2022 (Python since 2022). Takes questions from raw public data to a finished answer: collecting and cleaning data, analysis, then a Power BI dashboard, interactive map or live web app. Work centres on official statistics (Eurostat, OECD, UNHCR) and clear, honest reporting of uncertainty.</p>
 
       <h2>Skills</h2>
       <ul>
-        <li><strong>Data analysis:</strong> Python, SQL, Pandas, data cleaning, exploratory analysis, time series and panel data, official statistics (Eurostat, OECD, UNHCR)</li>
+        <li><strong>Data analysis:</strong> Python, SQL, Pandas, NumPy, data cleaning, exploratory analysis, time series and panel data, official statistics (Eurostat, OECD, UNHCR)</li>
         <li><strong>Machine learning:</strong> scikit-learn, XGBoost, Ridge/Lasso regression, cross-validation, model evaluation</li>
         <li><strong>Visualization and BI:</strong> Power BI (DAX), Plotly, Matplotlib, Streamlit</li>
         <li><strong>Data engineering and deployment:</strong> PostgreSQL, SQLAlchemy, REST APIs, web scraping, FastAPI, GitHub Actions (CI), Linux VPS, Caddy</li>
@@ -79,24 +82,6 @@
       </ul>
 
       <h2>Projects</h2>
-      <div class="cv-entry">
-        <h3><a href="/projects/germany-real-estate-predictor">Germany Real Estate Price Predictor</a> <span class="cv-tools">| Python · XGBoost · FastAPI · PostgreSQL · scikit-learn</span></h3>
-        <p class="cv-meta">Live demo: <a href="https://germany-real-estate.oganbayril.com">germany-real-estate.oganbayril.com</a> · Code: <a href="https://github.com/oganbayril/germany-real-estate-api">github.com/oganbayril/germany-real-estate-api</a></p>
-        <ul>
-          <li>Built an end-to-end price-estimation service for apartments for sale in five German cities (Berlin, Hamburg, Köln, Leipzig, München): a robots-aware, rate-limited scraper feeds PostgreSQL, a shared feature pipeline trains an XGBoost regressor, and a FastAPI service serves predictions behind a web demo.</li>
-          <li>Built on 3,000+ scraped listings; on a held-out test set, half of estimates land within ±16% of the asking price (about 20% mean error). A plain-language model card on the demo states these limits and what the model cannot see (condition, year built, balcony, photos).</li>
-          <li>Added weekly guarded retraining, nightly backups and CI (ruff, pytest, pip-audit, 80+ tests); deployed on my own VPS with automatic HTTPS.</li>
-        </ul>
-      </div>
-      <div class="cv-entry">
-        <h3><a href="/projects/typical-vs-average-income">Typical vs Average Income Map</a> <span class="cv-tools">| Python · Pandas · Plotly · Eurostat · OECD</span></h3>
-        <p class="cv-meta">Live map: <a href="https://typical-vs-average-income.oganbayril.com">typical-vs-average-income.oganbayril.com</a> · Code: <a href="https://github.com/oganbayril/typical-vs-average-income">github.com/oganbayril/typical-vs-average-income</a></p>
-        <ul>
-          <li>Built an interactive map of how far the typical person's income sits from the average (median-to-mean household income ratio) across 45 European and OECD countries, 2002-2024: in Türkiye the typical person has about 70% of the average income, versus 83-93% in most of Europe.</li>
-          <li>Used Eurostat as the default source and OECD only to fill gaps (hatched on the map) instead of averaging them; measured the difference between the two sources on 433 country-years (95% within ±0.03) and put that uncertainty on the page.</li>
-          <li>Placed colour tiers at natural gaps in the data and added a continuous colour view so the story does not depend on where the lines fall; logged suspicious series (Slovakia, North Macedonia, Türkiye) instead of smoothing them; deployed on my own VPS with HTTPS.</li>
-        </ul>
-      </div>
       <div class="cv-entry">
         <h3><a href="/projects/eu-energy-transition">EU Energy Transition Analysis</a> <span class="cv-tools">| Python · SQL · Pandas · scikit-learn · Plotly · Power BI · Eurostat API</span></h3>
         <p class="cv-meta">Code: <a href="https://github.com/oganbayril/eu-energy-transition-analysis">github.com/oganbayril/eu-energy-transition-analysis</a></p>
@@ -107,6 +92,15 @@
         </ul>
       </div>
       <div class="cv-entry">
+        <h3><a href="/projects/typical-vs-average-income">Typical vs Average Income Map</a> <span class="cv-tools">| Python · Pandas · Plotly · Eurostat · OECD</span></h3>
+        <p class="cv-meta">Live map: <a href="https://typical-vs-average-income.oganbayril.com">typical-vs-average-income.oganbayril.com</a> · Code: <a href="https://github.com/oganbayril/typical-vs-average-income">github.com/oganbayril/typical-vs-average-income</a></p>
+        <ul>
+          <li>Built an interactive map of how far the typical person's income sits from the average (median-to-mean equivalised disposable income) across 47 European and OECD countries, 2002-2025: from about 70% of the average in Chile, Costa Rica and Türkiye to 84-93% in most of Europe.</li>
+          <li>Used Eurostat as the default source and OECD only to fill gaps (hatched on the map) instead of averaging them. Measured how far the two sources differ on 433 country-years (95% within ±0.03) and showed that uncertainty on the page, flagging countries whose colour tier could change depending on the source.</li>
+          <li>Placed colour tiers at the clearest gaps in the data and added a continuous colour view so the story does not depend on where the boundaries fall. Logged suspicious series (Slovakia, North Macedonia, Türkiye) instead of smoothing them. Deployed on my own VPS with HTTPS.</li>
+        </ul>
+      </div>
+      <div class="cv-entry">
         <h3>Turkey Asylum Seeker Analysis <span class="cv-tools">| Python · Pandas · Plotly · Streamlit · UNHCR/HDX data</span></h3>
         <p class="cv-meta">Code: <a href="https://github.com/oganbayril/turkey-asylum-analysis">github.com/oganbayril/turkey-asylum-analysis</a></p>
         <ul>
@@ -114,13 +108,20 @@
           <li>Built the cleaning-to-visualisation pipeline and an interactive Streamlit dashboard with animated choropleth maps.</li>
         </ul>
       </div>
+      <div class="cv-entry">
+        <h3><a href="/projects/germany-real-estate-predictor">Germany Real Estate Price Predictor</a> <span class="cv-tools">| Python · scikit-learn · XGBoost · FastAPI · PostgreSQL</span></h3>
+        <p class="cv-meta">Live demo: <a href="https://germany-real-estate.oganbayril.com">germany-real-estate.oganbayril.com</a> · Code: <a href="https://github.com/oganbayril/germany-real-estate-api">github.com/oganbayril/germany-real-estate-api</a></p>
+        <ul>
+          <li>Built a price estimator for apartments for sale in 10 German cities: on a held-out test set, half of estimates land within ±14% of the asking price (about 19% mean error), or within ±17% when only the city is given; trained on 3,700+ scraped listings.</li>
+          <li>Built the full pipeline: a robots-aware, rate-limited scraper feeding PostgreSQL, a shared feature pipeline that trains the model, and a FastAPI service behind a web demo.</li>
+          <li>Wrote a plain-language model card on the demo that states these limits and what the model cannot see (condition, year built, balcony, photos).</li>
+          <li>Set up weekly retraining that compares four model types and only switches when one is clearly better, behind a guard that blocks regressions; added nightly backups, scrape diagnostics and CI (ruff, pytest, pip-audit, 130 tests); deployed on my own VPS with automatic HTTPS.</li>
+        </ul>
+      </div>
 
       <h2>Education</h2>
       <div class="cv-entry">
-        <h3>Mathematics, Marmara University, 2022 - Present</h3>
-        <ul>
-          <li>Self-directed study in data analysis and programming alongside coursework; Python since 2022.</li>
-        </ul>
+        <h3>Mathematics (BSc, not completed), Marmara University, 2022 - Present</h3>
       </div>
 
       <h2>Languages</h2>
