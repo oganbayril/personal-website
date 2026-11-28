@@ -11,6 +11,7 @@ public/                     what the site serves (= /srv/oganbayril on the serve
   index.html                /
   projects.html             /projects
   projects/<slug>.html      /projects/<slug>
+  about.html                /about       (story + timeline of projects and milestones)
   cv.html                   /cv          (mirrors the English PDF)
   Ogan_Bayril_CV_EN_analyst.pdf, Ogan_Bayril_CV_TR_analyst.pdf   the CVs linked as "CV (English)" / "CV (Türkçe)"
   contact.html              /contact

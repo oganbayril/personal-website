@@ -533,6 +533,20 @@ figure.shot-figure figcaption { font-size: .875rem; color: var(--muted); margin-
 .prose { max-width: 42rem; }
 .prose h2, .cv h2 { border-top: 1px solid var(--rule-soft); padding-top: 1rem; }
 
+/* ---- about ------------------------------------------------------------ */
+
+.about-story { max-width: 42rem; }
+.about-story .lede { margin-bottom: 1rem; }
+.timeline-section { border-top: 2px solid var(--ink); margin-top: 3rem; padding-top: 1.25rem; }
+.timeline-section h2 { margin-top: 0; }
+.timeline { list-style: none; margin: 1.5rem 0 0; padding: 0; max-width: 46rem; }
+.timeline li { display: grid; gap: .1rem 1.5rem; padding-block: .9rem; border-top: 1px solid var(--rule-soft); }
+.timeline-date { margin: 0; font: 600 1.0625rem/1.5 var(--serif); color: var(--ink); white-space: nowrap; }
+.timeline-text { margin: 0; }
+@media (min-width: 40rem) {
+  .timeline li { grid-template-columns: 7rem minmax(0, 1fr); }
+}
+
 /* ---- cv --------------------------------------------------------------- */
 
 .cv > :not(.cv-header) { max-width: 46rem; }
