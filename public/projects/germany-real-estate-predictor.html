@@ -59,7 +59,7 @@
       <a class="back" href="/projects">&larr; All projects</a>
 
       <h1>Germany real estate price predictor</h1>
-      <p class="lede">Estimates apartment prices in five German cities from 3,000+ scraped listings. Half of estimates land within ±16% of the asking price, and the live demo says plainly what the model can't see.</p>
+      <p class="lede">Estimates apartment prices in 10 German cities from 3,700+ scraped listings. Half of estimates land within ±14% of the asking price, and the live demo says plainly what the model can't see.</p>
 
       <div class="actions">
         <a class="button primary" href="https://germany-real-estate.oganbayril.com">Live demo</a>
@@ -75,18 +75,18 @@
 
       <div class="prose">
         <h2>The question</h2>
-        <p>What is an apartment for sale in Berlin, Hamburg, Köln, Leipzig or München likely to cost, based on what its listing shows? The project answers that end to end: from collecting listings to a price-estimation service anyone can try in the browser.</p>
+        <p>What is an apartment for sale in one of 10 German cities likely to cost, based on what its listing shows? The project answers that end to end: from collecting listings to a price-estimation service anyone can try in the browser.</p>
 
         <h2>The result</h2>
-        <p>Built on 3,000+ scraped listings; on a held-out test set, half of estimates land within ±16% of the asking price (about 20% mean error).</p>
-        <p>A robots-aware, rate-limited scraper feeds PostgreSQL, a shared feature pipeline trains an XGBoost regressor, and a FastAPI service serves predictions behind a web demo. Weekly guarded retraining, nightly backups and CI (ruff, pytest, pip-audit, 80+ tests) keep it running.</p>
+        <p>Built on 3,700+ scraped listings; on a held-out test set, half of estimates land within ±14% of the asking price (about 19% mean error), or within ±17% when only the city is given.</p>
+        <p>A robots-aware, rate-limited scraper feeds PostgreSQL, a shared feature pipeline trains the model, and a FastAPI service serves predictions behind a web demo. Weekly retraining compares four model types and only switches when one is clearly better, behind a guard that blocks regressions; nightly backups, scrape diagnostics and CI (ruff, pytest, pip-audit, 130 tests) keep it running.</p>
         <p>Limits: a plain-language model card on the demo states these limits and what the model cannot see (condition, year built, balcony, photos).</p>
 
         <h2>Tools</h2>
         <ul>
           <li>Python: robots-aware, rate-limited scraper and a shared feature pipeline</li>
           <li>PostgreSQL: storage for the scraped listings</li>
-          <li>scikit-learn and XGBoost: the price model (XGBoost regressor)</li>
+          <li>scikit-learn and XGBoost: the four candidate model types (XGBoost, HistGradientBoosting, random forest, linear regression), compared at every weekly retraining</li>
           <li>FastAPI: serves predictions behind the web demo</li>
           <li>Data: apartment listings scraped from <a href="https://www.immowelt.de">immowelt.de</a></li>
           <li>Hosting: my own VPS with automatic HTTPS; CI with ruff, pytest and pip-audit</li>
