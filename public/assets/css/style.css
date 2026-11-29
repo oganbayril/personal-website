@@ -565,10 +565,19 @@ figure.shot-figure figcaption { font-size: .875rem; color: var(--muted); margin-
 .about-story .lede { margin-bottom: 1rem; }
 .timeline-section { border-top: 2px solid var(--ink); margin-top: 3rem; padding-top: 1.25rem; }
 .timeline-section h2 { margin-top: 0; }
-.timeline { list-style: none; margin: 1.5rem 0 0; padding: 0; max-width: 46rem; }
-.timeline li { display: grid; gap: .1rem 1.5rem; padding-block: .9rem; border-top: 1px solid var(--rule-soft); }
+.timeline-section h3.kicker { margin-top: 2rem; }
+/* Data projects: the main list */
+.timeline { list-style: none; margin: 0; padding: 0; max-width: 46rem; }
+.timeline li { display: grid; gap: .1rem 1.5rem; padding-block: 1rem; border-top: 1px solid var(--rule-soft); }
 .timeline-date { margin: 0; font: 600 1.0625rem/1.5 var(--serif); color: var(--ink); white-space: nowrap; }
+.timeline-title { margin: 0 0 .2rem; font: 600 1.25rem/1.3 var(--serif); color: var(--ink); }
+.timeline-title a { color: inherit; text-decoration-color: var(--accent); }
+.timeline-title a:hover { color: var(--accent); }
 .timeline-text { margin: 0; }
+/* How I got here: a compact strip */
+.timeline-early { list-style: none; margin: 0; padding: 0; max-width: 46rem; font-size: .9375rem; color: var(--muted); }
+.timeline-early li { padding-block: .35rem; }
+.timeline-early .timeline-date { display: inline-block; min-width: 6.5rem; font-size: .9375rem; color: var(--body); }
 @media (min-width: 40rem) {
   .timeline li { grid-template-columns: 7rem minmax(0, 1fr); }
 }

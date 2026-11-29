@@ -60,54 +60,71 @@
       <h1>About</h1>
       <div class="about-story">
         <p class="lede">I'm Ogan, a self-taught data analyst in <span lang="tr">İzmir</span>. I started learning Python in 2022 and taught myself data analysis by building things: first small apps, then projects that start from public data (Eurostat, OECD, UNHCR, scraped listings) and end as something you can open, with their limits written down.</p>
-        <p class="lede">I'm looking for a first data analyst role: remote with CET overlap, or on-site and hybrid in <span lang="tr">İzmir</span>.</p>
+        <p class="lede">I'm looking for a junior data analyst role: remote with CET overlap, or on-site and hybrid in <span lang="tr">İzmir</span>.</p>
       </div>
       <div class="actions">
         <a class="button primary" href="/projects">View projects</a>
-        <a class="button" href="/Ogan_Bayril_CV_EN_analyst.pdf" download="Ogan_Bayril_CV_EN.pdf" type="application/pdf">CV (English)</a>
-        <a class="button" href="/Ogan_Bayril_CV_TR_analyst.pdf" download="Ogan_Bayril_CV_TR.pdf" type="application/pdf" hreflang="tr" lang="tr">CV (Türkçe)</a>
+        <a class="button" href="/Ogan_Bayril_CV_EN.pdf" download type="application/pdf">CV (English)</a>
+        <a class="button" href="/Ogan_Bayril_CV_TR.pdf" download type="application/pdf" hreflang="tr" lang="tr">CV (Türkçe)</a>
       </div>
 
       <section class="timeline-section" aria-labelledby="timeline-heading">
         <h2 id="timeline-heading">Timeline</h2>
         <p class="muted">Projects are dated by when they started (their first commit on GitHub).</p>
+
+        <h3 class="kicker">Data projects</h3>
         <ol class="timeline">
           <li>
-            <p class="timeline-date">2022</p>
-            <p class="timeline-text">Started learning Python, data analysis and programming on my own.</p>
-          </li>
-          <li>
-            <p class="timeline-date">2022</p>
-            <p class="timeline-text">Mathematics (BSc, not completed), Marmara University.</p>
-          </li>
-          <li>
-            <p class="timeline-date">Jul 2023</p>
-            <p class="timeline-text">First Python app on GitHub: <a href="https://github.com/oganbayril/youtube-downloader">a YouTube downloader</a> with a desktop interface. A <a href="https://github.com/oganbayril/tetris">Tetris game</a> followed in June 2024.</p>
-          </li>
-          <li>
-            <p class="timeline-date">Apr 2025</p>
-            <p class="timeline-text">First project built on a data API: <a href="https://github.com/oganbayril/cryptocurrency-analyzer">a crypto market analyzer</a> (CoinGecko API, Pandas, charts).</p>
-          </li>
-          <li>
             <p class="timeline-date">Jul 2025</p>
-            <p class="timeline-text">Turkey asylum seeker analysis: UNHCR data, cleaned and mapped in <a href="https://turkey-asylum-analysis-97r3muw7kmhy7iycvs4fyn.streamlit.app/">a Streamlit dashboard</a>.</p>
+            <div>
+              <p class="timeline-title"><a href="/projects/turkey-asylum">Turkey asylum seeker analysis</a></p>
+              <p class="timeline-text">UNHCR data on asylum applications to and from Turkey, cleaned and mapped in a Streamlit dashboard.</p>
+            </div>
           </li>
           <li>
             <p class="timeline-date">Mar 2026</p>
-            <p class="timeline-text"><a href="/projects/eu-energy-transition">EU energy transition analysis</a>: a 27-country panel from the Eurostat API, Ridge/Lasso models and a five-page Power BI dashboard.</p>
+            <div>
+              <p class="timeline-title"><a href="/projects/eu-energy-transition">EU energy transition analysis</a></p>
+              <p class="timeline-text">A 27-country panel from the Eurostat API, Ridge/Lasso models and a five-page Power BI dashboard.</p>
+            </div>
           </li>
           <li>
             <p class="timeline-date">Aug 2026</p>
-            <p class="timeline-text"><a href="/projects/germany-real-estate-predictor">Germany real estate price predictor</a>: my first machine-learning service, from scraper to live demo on my own server.</p>
+            <div>
+              <p class="timeline-title"><a href="/projects/germany-real-estate-predictor">Germany real estate price predictor</a></p>
+              <p class="timeline-text">My first machine-learning service, from scraper to live demo on my own server.</p>
+            </div>
           </li>
           <li>
             <p class="timeline-date">Oct 2026</p>
-            <p class="timeline-text">Two maps on my own server: <a href="/projects/food-housing-spending">food and housing spending share</a> and <a href="/projects/typical-vs-average-income">typical vs average income</a>.</p>
+            <div>
+              <p class="timeline-title"><a href="/projects/food-housing-spending">Food and housing spending share</a></p>
+              <p class="timeline-text">A map of 48 countries, with every data-quality decision logged.</p>
+            </div>
+          </li>
+          <li>
+            <p class="timeline-date">Oct 2026</p>
+            <div>
+              <p class="timeline-title"><a href="/projects/typical-vs-average-income">Typical vs average income map</a></p>
+              <p class="timeline-text">A map of 47 European and OECD countries, with the source uncertainty on the page.</p>
+            </div>
           </li>
           <li>
             <p class="timeline-date">Nov 2026</p>
-            <p class="timeline-text">This site.</p>
+            <div>
+              <p class="timeline-title">This site</p>
+              <p class="timeline-text">Plain HTML and CSS, deployed from GitHub to my own server.</p>
+            </div>
           </li>
+        </ol>
+
+        <h3 class="kicker">How I got here</h3>
+        <ol class="timeline-early">
+          <li><span class="timeline-date">2022</span> <span>Started learning Python, data analysis and programming on my own.</span></li>
+          <li><span class="timeline-date">Since 2022</span> <span>Mathematics (BSc, not completed), Marmara University.</span></li>
+          <li><span class="timeline-date">Jul 2023</span> <span>First app on GitHub: <a href="https://github.com/oganbayril/youtube-downloader">a YouTube downloader</a> with a desktop interface.</span></li>
+          <li><span class="timeline-date">Jun 2024</span> <span><a href="https://github.com/oganbayril/tetris">A Tetris game</a>.</span></li>
+          <li><span class="timeline-date">Apr 2025</span> <span>First project on a data API: <a href="https://github.com/oganbayril/cryptocurrency-analyzer">a crypto market analyzer</a> (CoinGecko, Pandas).</span></li>
         </ol>
       </section>
     </div>
