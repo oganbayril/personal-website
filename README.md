@@ -13,8 +13,8 @@ public/                     what the site serves (= /srv/oganbayril on the serve
   projects/<slug>.html      /projects/<slug>
   about.html                /about       (story + timeline of projects and milestones)
   cv.html                   /cv          (mirrors the English PDF)
-  Ogan_Bayril_CV_EN.pdf, Ogan_Bayril_CV_TR.pdf   the CVs linked as "CV (English)" / "CV (Türkçe)"
-                            (the Turkish one is the public version, without the military-service line)
+  Ogan_Bayril_CV_EN.pdf     the CV, linked as "Download CV" (English only; the Turkish
+                            versions live in cv-variants/, git-ignored, not on the site)
   cv.pdf                    copy of Ogan_Bayril_CV_EN.pdf, kept so older links to /cv.pdf still work
   contact.html              /contact
   404.html                  shown for any unknown path
@@ -74,7 +74,7 @@ grep -rn TODO public
 
 Still to provide:
 
-- When the CVs change: replace the two PDFs in `public/`, copy the English one over `public/cv.pdf`
+- When the CV changes: replace `public/Ogan_Bayril_CV_EN.pdf`, copy it over `public/cv.pdf`
   too (`cp public/Ogan_Bayril_CV_EN.pdf public/cv.pdf`), and copy the English text into `cv.html`.
   The ML-ordered variants live in `cv-variants/` (git-ignored, not deployed).
 - Per project: summary, question, result, tools, screenshot (`projects/*.html`
