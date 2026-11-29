@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turkey asylum seeker analysis – Ogan Bayril</title>
+  <meta name="description" content="Asylum applications to Turkey peaked near 130,000 in 2015, while Turkish citizens applying abroad rose after 2016. UNHCR data, dashboard and code.">
+  <link rel="canonical" href="https://oganbayril.com/projects/turkey-asylum">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16140f" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ogan Bayril">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Turkey asylum seeker analysis – Ogan Bayril">
+  <meta property="og:description" content="Asylum applications to Turkey peaked near 130,000 in 2015, while Turkish citizens applying abroad rose after 2016. UNHCR data, dashboard and code.">
+  <meta property="og:url" content="https://oganbayril.com/projects/turkey-asylum">
+  <meta property="og:image" content="https://oganbayril.com/og-image-v2.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ogan Bayril, junior data analyst in İzmir: I take projects from raw data to something you can click.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://oganbayril.com/og-image-v2.png">
+
+  <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preload" href="/assets/fonts/fraunces-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="/assets/js/theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">Ogan Bayril</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/projects" aria-current="page">Projects</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/cv">CV</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="theme-switch" role="group" aria-label="Colour theme" hidden>
+        <button type="button" data-theme-choice="system" aria-pressed="true">System</button>
+        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <a class="back" href="/projects">&larr; All projects</a>
+
+      <h1>Turkey asylum seeker analysis</h1>
+      <p class="lede">Turkey absorbed a peak of about 130k foreign asylum applications in 2015, while a separate, sustained outflow of Turkish citizens seeking asylum abroad emerged after 2016.</p>
+
+      <div class="actions">
+        <a class="button primary" href="https://turkey-asylum-analysis-97r3muw7kmhy7iycvs4fyn.streamlit.app/">Streamlit app</a>
+        <a class="button" href="https://github.com/oganbayril/turkey-asylum-analysis">Code on GitHub</a>
+      </div>
+      <p class="link-note">Streamlit app: free-tier app, may take about 30 seconds to wake up.</p>
+
+      <figure class="shot-figure">
+        <a class="shot-link" href="/assets/img/projects/turkey-asylum.png" target="_blank" rel="noopener" title="Open full size">
+          <img src="/assets/img/projects/turkey-asylum.webp" alt="The dashboard's map of asylum applications to Turkey by origin country, with the year slider at 2015: Türkiye is outlined in red, Afghanistan and Iraq are in the brightest colours and Iran in blue." width="1200" height="549">
+        </a>
+        <figcaption>The dashboard's animated map of applications to Turkey by origin country, here at the 2015 peak. Türkiye is outlined in red.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <h2>The question</h2>
+        <p>Turkey is both a major host of asylum seekers and a source of them. How did the two flows change between 2000 and 2025, where did applicants to Turkey come from, and where did Turkish citizens apply?</p>
+
+        <h2>The result</h2>
+        <p>Applications to Turkey peaked at about 130,000 in 2015, during the Syrian crisis. Afghanistan, Iraq and Iran were the top countries of origin.</p>
+        <p>Applications by Turkish citizens abroad rose after the 2016 coup attempt and again from 2021, peaking at about 150,000 in 2023. Germany, France and Greece were the top destinations.</p>
+        <p>Limits: data on applications to Turkey after 2018 is incomplete. Many refugees, Syrians in particular, are covered by Turkey's Temporary Protection status instead, and the roughly 3.6 million Syrians under it do not appear in UNHCR's asylum statistics.</p>
+        <p>Delivered as three Jupyter notebooks (cleaning, analysis, interactive maps) and a Streamlit dashboard with year-by-year animated choropleth maps.</p>
+
+        <h2>Tools</h2>
+        <ul>
+          <li>Python and Pandas: cleaning four UNHCR datasets (applications and decisions, to and from Turkey)</li>
+          <li>Plotly: the animated choropleth maps; Matplotlib and Seaborn: static figures</li>
+          <li>Streamlit: the interactive dashboard</li>
+          <li>Data: <a href="https://data.humdata.org/dataset/unhcr-population-data-for-tur">UNHCR population statistics for Türkiye</a>, via the Humanitarian Data Exchange, 2000–2025</li>
+          <li>Hosting: Streamlit Community Cloud</li>
+        </ul>
+
+        <h2>Links</h2>
+        <ul>
+          <li>Streamlit app: <a href="https://turkey-asylum-analysis-97r3muw7kmhy7iycvs4fyn.streamlit.app/">https://turkey-asylum-analysis-97r3muw7kmhy7iycvs4fyn.streamlit.app/</a> (free-tier app, may take about 30 seconds to wake up)</li>
+          <li>Code: <a href="https://github.com/oganbayril/turkey-asylum-analysis">github.com/oganbayril/turkey-asylum-analysis</a></li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>&copy; 2026 Ogan Bayril</span>
+      <ul>
+        <li><a href="https://github.com/oganbayril">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/ogan-bayril" rel="me">LinkedIn</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a3f7adf2688b47a887d9b404e6b122e1"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
