@@ -117,7 +117,8 @@ git-ignored `deploy.env` (`deploy.sh` stops with a message if it is missing):
 cp deploy.env.example deploy.env   # then fill in DEPLOY_HOST and DEPLOY_USER
 ```
 
-`deploy.sh` checks that the working tree is clean and that local `main` is pushed.
+`deploy.sh` checks that the working tree is clean, that local `main` is pushed, and that
+`public/cv.pdf` is still identical to `public/Ogan_Bayril_CV_EN.pdf` (override: `ALLOW_CV_MISMATCH=1`).
 It then connects to `DEPLOY_USER@DEPLOY_HOST`, updates the deploy-only checkout
 (`DEPLOY_CHECKOUT`, default `~/src/personal-website` on the server) to `origin/main`, and runs (on the server)
 `rsync -a --delete public/ /srv/oganbayril/`. Last, it checks that the live pages

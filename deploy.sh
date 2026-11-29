@@ -8,7 +8,8 @@
 #   ./deploy.sh --rollback   redeploy the commit that was live before the last deploy
 #
 # What happens:
-#   1. local checks: clean working tree, local main == origin/main, no TODOs left in public/
+#   1. local checks: clean working tree, local main == origin/main, no TODOs left in public/,
+#      public/cv.pdf identical to public/Ogan_Bayril_CV_EN.pdf (the copy kept for old links)
 #   2. ssh to the VPS, which updates its own checkout ($CHECKOUT) from GitHub
 #      and runs rsync --delete $CHECKOUT/public/ -> /srv/oganbayril/ ON THE SERVER
 #      (Git Bash has no rsync; nothing is copied from this PC)
@@ -17,7 +18,8 @@
 # The Caddy side (www redirect, clean URLs, 404 page) is vps-infra's
 # templates/static-www.caddy, installed as /etc/caddy/sites-enabled/oganbayril.conf.
 #
-# Set ALLOW_TODO=1 to deploy even though public/ still contains "TODO".
+# Set ALLOW_TODO=1 to deploy even though public/ still contains "TODO", and
+# ALLOW_CV_MISMATCH=1 to deploy even though cv.pdf differs from the English CV.
 #
 # Server details live in deploy.env next to this script (git-ignored, never committed):
 #   cp deploy.env.example deploy.env   and fill in DEPLOY_HOST and DEPLOY_USER.
@@ -28,7 +30,7 @@ REPO_URL="https://github.com/oganbayril/personal-website.git"
 BRANCH="main"
 TARGET="/srv/oganbayril"            # the guard below accepts nothing else
 SITE="https://oganbayril.com"
-CHECK_PATHS="/ /projects /cv /contact"
+CHECK_PATHS="/ /projects /about /cv /contact /cv.pdf"
 
 die() { echo "deploy: $*" >&2; exit 1; }
 
@@ -38,7 +40,7 @@ ROLLBACK=0
 case "${1:-}" in
   "") ;;
   --rollback) ROLLBACK=1 ;;
-  -h|--help) sed -n '2,23p' "$0"; exit 0 ;;
+  -h|--help) sed -n '2,25p' "$0"; exit 0 ;;
   -*) die "unknown option: $1 (see --help)" ;;
   *) REF="$1" ;;
 esac
@@ -99,6 +101,24 @@ if [ "$ROLLBACK" = 0 ] && [ "$REF" = "origin/$BRANCH" ]; then
     echo "public/ still contains TODO placeholders:" >&2
     git grep -n -I "TODO" -- public/ | head -20 >&2
     die "fill them in, or run ALLOW_TODO=1 ./deploy.sh"
+  fi
+fi
+
+# public/cv.pdf is a copy of the English CV kept so older links keep working: in the
+# commit being deployed, both files must be the same blob. Not checked for --rollback.
+if [ "$ROLLBACK" = 0 ] && [ "${ALLOW_CV_MISMATCH:-0}" != 1 ]; then
+  if ! git rev-parse --verify --quiet "$REF^{commit}" > /dev/null; then
+    echo "deploy: warning: $REF is not in the local repo, cv.pdf not checked (git fetch to check it)" >&2
+  else
+    cv_blob="$(git rev-parse --verify --quiet "$REF:public/cv.pdf" || true)"
+    en_blob="$(git rev-parse --verify --quiet "$REF:public/Ogan_Bayril_CV_EN.pdf" || true)"
+    if [ -z "$cv_blob" ] || [ -z "$en_blob" ]; then
+      die "$REF is missing public/cv.pdf or public/Ogan_Bayril_CV_EN.pdf.
+  If that is intended, run ALLOW_CV_MISMATCH=1 ./deploy.sh"
+    fi
+    [ "$cv_blob" = "$en_blob" ] || die "public/cv.pdf differs from public/Ogan_Bayril_CV_EN.pdf in $REF.
+  Refresh the copy:  cp public/Ogan_Bayril_CV_EN.pdf public/cv.pdf
+  then commit and push, or run ALLOW_CV_MISMATCH=1 ./deploy.sh"
   fi
 fi
 
