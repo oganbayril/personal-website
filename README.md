@@ -13,7 +13,8 @@ public/                     what the site serves (= /srv/oganbayril on the serve
   projects/<slug>.html      /projects/<slug>
   about.html                /about       (story + timeline of projects and milestones)
   cv.html                   /cv          (mirrors the English PDF)
-  Ogan_Bayril_CV_EN_analyst.pdf, Ogan_Bayril_CV_TR_analyst.pdf   the CVs linked as "CV (English)" / "CV (Türkçe)"
+  Ogan_Bayril_CV_EN.pdf, Ogan_Bayril_CV_TR.pdf   the CVs linked as "CV (English)" / "CV (Türkçe)"
+                            (the Turkish one is the public version, without the military-service line)
   contact.html              /contact
   404.html                  shown for any unknown path
   assets/css/style.css      all styles; @font-face, then colour tokens (light + dark)
