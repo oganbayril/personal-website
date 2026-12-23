@@ -151,6 +151,10 @@ an empty value, aborts), and a commit without `public/index.html` is never synce
 The server keeps the live commit in `<checkout>.deployed` and the one before it in
 `<checkout>.previous`, next to the deploy checkout.
 
+The SSH user is `oganbayril`, an ordinary account that can write only to this site and
+its checkout, never root. It was set up once with `setup_deploy_account.sh` (the
+commands and the `deploy.env` values are at the top of that file).
+
 Server side, set up once (see the vps-infra repo): Caddy site
 `/etc/caddy/sites-enabled/oganbayril.conf` from `templates/static-www.caddy`.
 `www.oganbayril.com` redirects to `oganbayril.com`. DNS is on Cloudflare, DNS only.
