@@ -1,4 +1,5 @@
-"""Regenerate the project-row thumbnails (<slug>-card.webp + <slug>-card-400.webp) from the LIVE apps.
+"""Regenerate the project-row thumbnails (<slug>-card.webp + <slug>-card-400.webp) from the LIVE apps,
+and for Germany, Typical and Food also the large image on the project page (<slug>.png).
 
     pip install pillow
     python tools/make-thumbs.py                 all five projects
@@ -10,12 +11,15 @@ density), puts it in the state listed in PROJECTS below (form filled in, tab cli
 slider moved...), screenshots it, crops a 16:10 box measured from the page itself and
 exports two WebPs: the card width used in the pages' srcset, and a 400x250 copy.
 
+Germany runs by itself every Saturday after the model's retrain (.github/workflows/
+update-cv.yml), so no text on the site quotes the price in its screenshots.
+
 The raw screenshot and the crop box go to screenshots-raw/thumbs-<date>/ (git-ignored),
 so a crop can be checked against the original.
 
 Card sizes are fixed (the srcset/width/height in index.html and projects.html use them):
-if you change WIDTH below, update those attributes too. Text in the cards (Germany's
-price, chart values) comes from the live app, so update alt text when it changes.
+if you change WIDTH below, update those attributes too. Text in the cards (chart values)
+comes from the live app, so update alt text when it changes.
 Streamlit apps on the free tier sleep: the script presses the wake button and waits
 (up to 5 minutes).
 
@@ -51,9 +55,11 @@ RATIO = 16 / 10  # every card is 16:10 (.thumb has aspect-ratio: 16 / 10)
 # url, viewport (CSS px), ready (JS that must turn true before setup), setup (JS, may be
 # async), done (optional JS that must turn true after setup), crop (JS returning [x, y, w, h] in CSS px), output width,
 # WebP quality for the card and for the 400w copy (picked to keep files near 5-20 KB).
+# page (optional): the project page's large image: setup (JS), crop (JS), size of the PNG.
 
 LIGHT = "[...document.querySelectorAll('button')].find(e => e.textContent.trim().toLowerCase() === 'light').click()"
 RECT = "(s => { const r = document.querySelector(s).getBoundingClientRect(); return {x: r.left, y: r.top, w: r.width, h: r.height, b: r.bottom, r: r.right}; })"
+PLOT = f"(() => {{ const p = {RECT}('.js-plotly-plot'); return [p.x, p.b - p.w * 676 / 1200, p.w, p.w * 676 / 1200]; }})()"
 PLOTLY_MAP = "document.querySelectorAll('path.choroplethlocation').length > 10"
 STREAMLIT = ("document.querySelector('[data-testid=stAppViewContainer]') && "
              "document.querySelectorAll('.js-plotly-plot').length > 0")
@@ -79,6 +85,10 @@ PROJECTS = {
         done="/€/.test(document.body.innerText.split('Estimate price')[1] || '')",
         crop=f"(() => {{ const q = {RECT}('label[for=quarter]'); return [0, q.y - 18, 600, 375]; }})()",
         width=600, quality=(85, 80),
+        # The whole form and result, ending just under the model line. Always 1111 high: if the
+        # form grows, the top (theme switch) is cut, never the result.
+        page=dict(crop=f"(() => {{ const n = {RECT}('#note'); return [0, Math.max(0, n.b + 13 - 1111), 600, 1111]; }})()",
+                  size=(600, 1111)),
     ),
     # Default view (World, tiers, latest year), framed with its toggles, legend and slider:
     # a map-only 16:10 crop either loses the Americas or cuts through the legend.
@@ -90,6 +100,7 @@ PROJECTS = {
                  const b = [...document.querySelectorAll('button')].find(e => e.textContent.trim() === 'World').getBoundingClientRect();
                  return [p.x - 20, b.top - 4, 1140, 1140 / {RATIO}]; }})()""",
         width=640, quality=(75, 80),
+        page=dict(setup="document.querySelector('[data-view=europe]').click()", crop=PLOT, size=(1200, 676)),
     ),
     # Default view (World, 2024), framed the same way.
     "food-housing-spending": dict(
@@ -100,6 +111,7 @@ PROJECTS = {
                  const b = [...document.querySelectorAll('button')].find(e => e.textContent.trim() === 'World').getBoundingClientRect();
                  return [p.x - 2, b.top - 7, 1104, 1104 / {RATIO}]; }})()""",
         width=780, quality=(65, 75),
+        page=dict(crop=PLOT, size=(1200, 676)),
     ),
     # Map of applications TO Turkey with the year slider moved to 2015, the peak; the crop
     # is centred on Turkey and the Middle East.
@@ -217,7 +229,10 @@ class WebSocket:
 
 
 class Browser:
-    def __init__(self, profile, port=9399):
+    def __init__(self, profile):
+        with socket.socket() as probe:  # any free port, so several runs can work side by side
+            probe.bind(("127.0.0.1", 0))
+            port = probe.getsockname()[1]
         self.proc = subprocess.Popen(
             [find_browser(), "--headless=new", f"--remote-debugging-port={port}", f"--user-data-dir={profile}",
              "--no-first-run", "--hide-scrollbars", "--disable-extensions", "--force-color-profile=srgb",
@@ -272,17 +287,37 @@ class Browser:
 
 # --- capture and export --------------------------------------------------------------------------
 
+def wake(b, slug, spec):
+    """Open a Streamlit app, first waking it if it sleeps. The wake button is on the public
+    page only; the bare app (/~/+/, used for the picture) answers 400 until it is awake."""
+    b.call("Page.navigate", url=spec["url"].removesuffix("~/+/"))
+    b.wait("document.readyState === 'complete' && document.body.innerText.trim()", 60)
+    time.sleep(3)
+    if b.js("/gone to sleep/.test(document.body.innerText)"):
+        print(f"  {slug}: app is asleep, waking it (can take a few minutes)", flush=True)
+        b.js("[...document.querySelectorAll('button')].find(e => /back up/i.test(e.textContent)).click()")
+        time.sleep(10)
+    end = time.time() + 300
+    while True:
+        b.call("Page.navigate", url=spec["url"])
+        try:
+            return b.wait(spec["ready"], 30)
+        except TimeoutError:
+            if time.time() > end:
+                raise
+
+
 def capture(b, slug, spec):
     w, h = spec["viewport"]
     b.call("Emulation.setDeviceMetricsOverride", width=w, height=h, deviceScaleFactor=DPR, mobile=False)
     b.call("Emulation.setEmulatedMedia", features=[{"name": "prefers-color-scheme", "value": "light"}])
-    b.call("Page.navigate", url=spec["url"])
-    b.wait("document.readyState === 'complete'", 60)
-    time.sleep(2)
-    if spec.get("streamlit") and b.js("/gone to sleep/.test(document.body.innerText)"):
-        print(f"  {slug}: app is asleep, waking it (can take a few minutes)")
-        b.js("[...document.querySelectorAll('button')].find(e => /back up/i.test(e.textContent)).click()")
-    b.wait(spec["ready"], 300 if spec.get("streamlit") else 90)
+    if spec.get("streamlit"):
+        wake(b, slug, spec)
+    else:
+        b.call("Page.navigate", url=spec["url"])
+        b.wait("document.readyState === 'complete'", 60)
+        time.sleep(2)
+        b.wait(spec["ready"], 90)
     time.sleep(5 if spec.get("streamlit") else 2)
     if spec.get("setup"):
         b.js(spec["setup"])
@@ -303,10 +338,32 @@ def capture(b, slug, spec):
     return png, box
 
 
-def export(slug, spec, png, box, out):
+def capture_page(b, page):
+    if page.get("setup"):
+        b.js(page["setup"])
+        time.sleep(4)
+    box = b.js(page["crop"])
+    return base64.b64decode(b.call("Page.captureScreenshot", format="png")["data"]), box
+
+
+def cropped(png, box):
     x, y, w, h = box
     img = Image.open(io.BytesIO(png)).convert("RGB")
-    img = img.crop(tuple(round(v * DPR) for v in (x, y, x + w, y + h)))
+    area = tuple(round(v * DPR) for v in (x, y, x + w, y + h))
+    if area[0] < 0 or area[1] < 0 or area[2] > img.width or area[3] > img.height:
+        raise RuntimeError(f"the crop {area} is outside the {img.size} screenshot: has the app's layout changed?")
+    return img.crop(area)
+
+
+def export_page(slug, page, png, box, out):
+    path = out / f"{slug}.png"
+    img = cropped(png, box).resize(page["size"], Image.LANCZOS)
+    img.quantize(256, dither=Image.Dither.NONE).save(path, optimize=True)
+    print(f"  {path.name:48} {img.width}x{img.height}       {path.stat().st_size / 1024:.1f} KB")
+
+
+def export(slug, spec, png, box, out):
+    img = cropped(png, box)
     for width, q, name in ((spec["width"], spec["quality"][0], f"{slug}-card.webp"),
                            (400, spec["quality"][1], f"{slug}-card-400.webp")):
         size = (width, round(width / RATIO))
@@ -332,11 +389,15 @@ def main():
             b = Browser(Path(tmp) / "profile")
             try:
                 png, box = capture(b, slug, spec)
+                large = capture_page(b, spec["page"]) if spec.get("page") else None
             finally:
                 b.close()
         (RAW / f"{slug}.png").write_bytes(png)
         (RAW / f"{slug}.crop.json").write_text(json.dumps({"crop_css_px": box, "dpr": DPR}))
         export(slug, spec, png, box, args.out)
+        if large:
+            (RAW / f"{slug}-page.png").write_bytes(large[0])
+            export_page(slug, spec["page"], *large, args.out)
 
 
 if __name__ == "__main__":

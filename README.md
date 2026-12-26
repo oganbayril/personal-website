@@ -54,7 +54,7 @@ or when the API is down. The API allows this from `https://oganbayril.com` only,
 preview shows the fallbacks.
 
 Not covered: meta descriptions (link previews don't run JavaScript, so they carry no
-changing numbers), the screenshots, and test counts, which the API doesn't report.
+changing numbers) and test counts, which the API doesn't report.
 
 ## The CV
 
@@ -72,9 +72,11 @@ fits on one page.
 The figures also update by themselves after each Saturday retrain:
 
 1. 08:37 UTC: `.github/workflows/update-cv.yml` runs `--refresh` and commits `cv.html` and
-   the PDFs if a figure on the CV changed. Run `git pull` before you push or deploy.
-2. 14:00 UTC: a timer on the server copies the PDF from GitHub to the live site. Install it
-   once with `setup_cv_timer.sh` (instructions at the top of the file).
+   the PDFs if a figure on the CV changed. Then it retakes the Germany screenshots from the
+   live demo and commits those. Run `git pull` before you push or deploy.
+2. 14:00 UTC: a timer on the server copies the PDF and the Germany images from GitHub to the
+   live site. Install it once with `setup_cv_timer.sh` (instructions at the top of the file);
+   run that again whenever the file changes.
 
 The `/cv` page itself gets its figures from `live.js`, like the other pages. The timer takes
 whatever PDF is on `main`, so a CV edit that is pushed but not deployed goes live as a PDF
@@ -102,7 +104,7 @@ Project thumbnails (`<slug>-card.webp` + `<slug>-card-400.webp`) are screenshots
 live apps. Regenerate them after an app's look changes:
 
 ```bash
-python tools/make-thumbs.py                         # all five, from the live URLs
+python tools/make-thumbs.py                         # all five, from the live URLs (needs pillow)
 python tools/make-thumbs.py eu-energy-transition    # just one
 python tools/make-thumbs.py --out /tmp/thumbs       # write elsewhere to compare first
 ```
@@ -111,7 +113,10 @@ It opens each app in headless Edge/Chrome in light theme, sets the state listed 
 script (Germany: a filled-in estimate; Turkey: the 2015 map; EU: the Country Archetypes
 charts), crops a 16:10 box and writes the card and the 400w copy at the sizes the pages'
 `srcset` expects. Raw screenshots go to `screenshots-raw/thumbs-<date>/` (git-ignored).
-Check the alt text afterwards: the Germany card shows a live price.
+For Germany, Typical and Food it also retakes the large image on the project page.
+
+The Germany images are retaken every Saturday with the CV (see "The CV"), so no alt text or
+caption quotes the price in them. The other projects only change when you update them.
 
 ## Filling in the content
 

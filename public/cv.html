@@ -87,9 +87,9 @@
         <h3><a href="/projects/germany-real-estate-predictor">Germany Real Estate Price Predictor</a> <span class="cv-tools">| Python · scikit-learn · XGBoost · FastAPI · PostgreSQL</span></h3>
         <p class="cv-meta">Live demo: <a href="https://germany-real-estate.oganbayril.com">germany-real-estate.oganbayril.com</a> · Code: <a href="https://github.com/oganbayril/germany-real-estate-api">github.com/oganbayril/germany-real-estate-api</a></p>
         <ul>
-          <li>Built a price estimator for apartments for sale in <span data-live="cities">10</span> German cities: on a held-out test set, half of estimates land within ±<span data-live="error">16</span>% of the asking price (about <span data-live="error-mean">21</span>% mean error), or within ±<span data-live="error-city">19</span>% when only the city is given; trained on <span data-live="listings">7,200+</span> scraped listings.</li>
+          <li>Built a price estimator for apartments for sale in <span data-live="cities">10</span> German cities: on listings the model had not seen, half of estimates land within ±<span data-live="error">16</span>% of the asking price (about <span data-live="error-mean">21</span>% mean error), or ±<span data-live="error-city">19</span>% with only the city given; trained on <span data-live="listings">7,200+</span> listings.</li>
           <li>Built the full pipeline: a robots-aware, rate-limited scraper feeding PostgreSQL, a shared feature pipeline that trains the model, and a FastAPI service behind a web demo.</li>
-          <li>Wrote a plain-language model card on the demo that states these limits and what the model cannot see (condition, year built, balcony, photos).</li>
+          <li>Wrote a plain-language model card on the demo that states these limits and what the model cannot see (such as photos).</li>
           <li>Set up weekly retraining that compares four model types and only switches when one is clearly better, behind a guard that blocks regressions; added nightly backups, scrape diagnostics and CI (ruff, pytest, pip-audit, 200+ tests); deployed on my own VPS with automatic HTTPS.</li>
         </ul>
       </div>
@@ -97,8 +97,8 @@
         <h3><a href="/projects/eu-energy-transition">EU Energy Transition Analysis</a> <span class="cv-tools">| Python · SQL · Pandas · scikit-learn · Plotly · Power BI · Eurostat API</span></h3>
         <p class="cv-meta">Project page: <a href="/projects/eu-energy-transition">oganbayril.com/projects/eu-energy-transition</a> · Code: <a href="https://github.com/oganbayril/eu-energy-transition-analysis">github.com/oganbayril/eu-energy-transition-analysis</a></p>
         <ul>
-          <li>Showed that although the EU's renewable share nearly tripled (7.2% to 19.8%) over 19 years, energy import dependency fell by only 1.4 percentage points, because dependency also depends on nuclear policy, domestic production and total demand.</li>
-          <li>Built a 27-country panel from the Eurostat REST API and trained regularised Ridge/Lasso models with expanding-window cross-validation; electricity price was the strongest positive driver of renewable share, and GDP growth was negatively associated with it within countries.</li>
+          <li>Showed that although the EU's renewable share nearly tripled (7.2% to 19.8%) over 19 years, energy import dependency fell by only 0.5 percentage points, because dependency also depends on nuclear policy, domestic production and total demand.</li>
+          <li>Built a 27-country panel from the Eurostat REST API and trained regularised Ridge/Lasso models with expanding-window cross-validation; beyond a steady rise shared across the EU, higher electricity prices went together with higher renewable shares, while GDP per capita added little.</li>
           <li>Delivered six Jupyter notebooks, a five-page Power BI dashboard (DAX measures, synchronised slicers) and an interactive Streamlit app.</li>
         </ul>
       </div>
@@ -107,7 +107,7 @@
         <p class="cv-meta">Live map: <a href="https://typical-vs-average-income.oganbayril.com">typical-vs-average-income.oganbayril.com</a> · Code: <a href="https://github.com/oganbayril/typical-vs-average-income">github.com/oganbayril/typical-vs-average-income</a></p>
         <ul>
           <li>Built an interactive map of how far the typical person's income sits from the average (median-to-mean equivalised disposable income) across 47 European and OECD countries, 2002-2025: from about 70% of the average in Chile, Costa Rica and Türkiye to 84-93% in most of Europe.</li>
-          <li>Used Eurostat as the default source and OECD only to fill gaps (hatched on the map) instead of averaging them. Measured how far the two sources differ on 433 country-years (95% within ±0.03) and showed that uncertainty on the page, flagging countries whose colour tier could change depending on the source.</li>
+          <li>Used Eurostat as the default source and OECD only to fill gaps (hatched on the map) instead of averaging them. Measured how far the two sources differ on 458 country-years (96% within ±0.03) and showed that uncertainty on the page, flagging countries whose colour tier could change depending on the source.</li>
           <li>Placed colour tiers at the clearest gaps in the data and added a continuous colour view so the story does not depend on where the boundaries fall. Logged suspicious series (Slovakia, North Macedonia, Türkiye) instead of smoothing them. Deployed on my own VPS with HTTPS.</li>
         </ul>
       </div>
