@@ -84,6 +84,16 @@
 
       <h2>Projects</h2>
       <div class="cv-entry">
+        <h3><a href="/projects/germany-real-estate-predictor">Germany Real Estate Price Predictor</a> <span class="cv-tools">| Python · scikit-learn · XGBoost · FastAPI · PostgreSQL</span></h3>
+        <p class="cv-meta">Live demo: <a href="https://germany-real-estate.oganbayril.com">germany-real-estate.oganbayril.com</a> · Code: <a href="https://github.com/oganbayril/germany-real-estate-api">github.com/oganbayril/germany-real-estate-api</a></p>
+        <ul>
+          <li>Built a price estimator for apartments for sale in <span data-live="cities">10</span> German cities: on a held-out test set, half of estimates land within ±<span data-live="error">16</span>% of the asking price (about <span data-live="error-mean">21</span>% mean error), or within ±<span data-live="error-city">19</span>% when only the city is given; trained on <span data-live="listings">7,200+</span> scraped listings.</li>
+          <li>Built the full pipeline: a robots-aware, rate-limited scraper feeding PostgreSQL, a shared feature pipeline that trains the model, and a FastAPI service behind a web demo.</li>
+          <li>Wrote a plain-language model card on the demo that states these limits and what the model cannot see (condition, year built, balcony, photos).</li>
+          <li>Set up weekly retraining that compares four model types and only switches when one is clearly better, behind a guard that blocks regressions; added nightly backups, scrape diagnostics and CI (ruff, pytest, pip-audit, 200+ tests); deployed on my own VPS with automatic HTTPS.</li>
+        </ul>
+      </div>
+      <div class="cv-entry">
         <h3><a href="/projects/eu-energy-transition">EU Energy Transition Analysis</a> <span class="cv-tools">| Python · SQL · Pandas · scikit-learn · Plotly · Power BI · Eurostat API</span></h3>
         <p class="cv-meta">Project page: <a href="/projects/eu-energy-transition">oganbayril.com/projects/eu-energy-transition</a> · Code: <a href="https://github.com/oganbayril/eu-energy-transition-analysis">github.com/oganbayril/eu-energy-transition-analysis</a></p>
         <ul>
@@ -105,18 +115,8 @@
         <h3><a href="/projects/turkey-asylum">Turkey Asylum Seeker Analysis</a> <span class="cv-tools">| Python · Pandas · Plotly · Streamlit · UNHCR/HDX data</span></h3>
         <p class="cv-meta">Project page: <a href="/projects/turkey-asylum">oganbayril.com/projects/turkey-asylum</a> · Code: <a href="https://github.com/oganbayril/turkey-asylum-analysis">github.com/oganbayril/turkey-asylum-analysis</a></p>
         <ul>
-          <li>Found a structural shift: Turkey absorbed a peak of about 130k foreign asylum applications in 2015 (Syrian crisis), while a separate, sustained outflow of Turkish citizens seeking asylum abroad emerged after 2016.</li>
+          <li>Found a structural shift: first-time asylum applications to Turkey peaked at about 133k in 2015 (mostly from Afghanistan and Iraq), while applications by Turkish citizens abroad surged after 2016, peaking at about 125k in 2023.</li>
           <li>Built the cleaning-to-visualisation pipeline and an interactive Streamlit dashboard with animated choropleth maps.</li>
-        </ul>
-      </div>
-      <div class="cv-entry">
-        <h3><a href="/projects/germany-real-estate-predictor">Germany Real Estate Price Predictor</a> <span class="cv-tools">| Python · scikit-learn · XGBoost · FastAPI · PostgreSQL</span></h3>
-        <p class="cv-meta">Live demo: <a href="https://germany-real-estate.oganbayril.com">germany-real-estate.oganbayril.com</a> · Code: <a href="https://github.com/oganbayril/germany-real-estate-api">github.com/oganbayril/germany-real-estate-api</a></p>
-        <ul>
-          <li>Built a price estimator for apartments for sale in <span data-live="cities">10</span> German cities: on a held-out test set, half of estimates land within ±<span data-live="error">16</span>% of the asking price (about <span data-live="error-mean">21</span>% mean error), or within ±<span data-live="error-city">19</span>% when only the city is given; trained on <span data-live="listings">7,200+</span> scraped listings.</li>
-          <li>Built the full pipeline: a robots-aware, rate-limited scraper feeding PostgreSQL, a shared feature pipeline that trains the model, and a FastAPI service behind a web demo.</li>
-          <li>Wrote a plain-language model card on the demo that states these limits and what the model cannot see (condition, year built, balcony, photos).</li>
-          <li>Set up weekly retraining that compares four model types and only switches when one is clearly better, behind a guard that blocks regressions; added nightly backups, scrape diagnostics and CI (ruff, pytest, pip-audit, 200+ tests); deployed on my own VPS with automatic HTTPS.</li>
         </ul>
       </div>
 
