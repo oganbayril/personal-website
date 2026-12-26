@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Germany real estate price predictor – Ogan Bayril</title>
-  <meta name="description" content="Apartment price estimates for 10 German cities from 5,000+ scraped listings: half land within ±14% of the asking price. Live demo, model card and code.">
+  <meta name="description" content="Apartment price estimates for 10 German cities, each with a likely range, from thousands of scraped listings. Retrained and re-tested every week. Live demo, model card and code.">
   <link rel="canonical" href="https://oganbayril.com/projects/germany-real-estate-predictor">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
@@ -18,7 +18,7 @@
   <meta property="og:site_name" content="Ogan Bayril">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Germany real estate price predictor – Ogan Bayril">
-  <meta property="og:description" content="Apartment price estimates for 10 German cities from 5,000+ scraped listings: half land within ±14% of the asking price. Live demo, model card and code.">
+  <meta property="og:description" content="Apartment price estimates for 10 German cities, each with a likely range, from thousands of scraped listings. Retrained and re-tested every week. Live demo, model card and code.">
   <meta property="og:url" content="https://oganbayril.com/projects/germany-real-estate-predictor">
   <meta property="og:image" content="https://oganbayril.com/og-image-v2.png">
   <meta property="og:image:width" content="1200">
@@ -32,6 +32,7 @@
   <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css">
   <script src="/assets/js/theme.js" defer></script>
+  <script src="/assets/js/live.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -60,7 +61,7 @@
       <a class="back" href="/projects">&larr; All projects</a>
 
       <h1>Germany real estate price predictor</h1>
-      <p class="lede">Estimates apartment prices in 10 German cities from 5,000+ scraped listings. Half of estimates land within ±14% of the asking price, and the live demo says plainly what the model can't see.</p>
+      <p class="lede">Estimates apartment prices in <span data-live="cities">10</span> German cities from <span data-live="listings">7,200+</span> scraped listings. Half of estimates land within ±<span data-live="error">16</span>% of the asking price, and the live demo says plainly what the model can't see.</p>
 
       <div class="actions">
         <a class="button primary" href="https://germany-real-estate.oganbayril.com">Live demo</a>
@@ -69,19 +70,19 @@
 
       <figure class="shot-figure">
         <a class="shot-link" href="/assets/img/projects/germany-real-estate-predictor.png" target="_blank" rel="noopener" title="Open full size">
-          <img src="/assets/img/projects/germany-real-estate-predictor.png" alt="The price predictor demo: a form filled in for a 75 m², 3-room flat on the 2nd floor, energy class C, in Friedrichshain, Berlin, and the estimated price of 375.845 € (5.011 € per m²), typically within ±14% on held-out data." width="600" height="1068">
+          <img src="/assets/img/projects/germany-real-estate-predictor.png" alt="The price predictor demo: a form filled in for a 75 m², 3-room flat on the 2nd floor, energy class C, in Friedrichshain, Berlin, the estimated price of 438.359 € (5.845 € per m²) and the likely asking price of 308.000 € to 603.000 €." width="600" height="1111">
         </a>
-        <figcaption>The live demo estimating a 75 m², 3-room flat in Friedrichshain, Berlin at 375.845 € (about €376,000), or 5.011 € per m².</figcaption>
+        <figcaption>The live demo estimating a 75 m², 3-room flat in Friedrichshain, Berlin at 438.359 € (about €438,000), with a likely asking price between €308,000 and €603,000. Taken on 26 December 2026; weekly retraining moves the numbers.</figcaption>
       </figure>
 
       <div class="prose">
         <h2>The question</h2>
-        <p>What is an apartment for sale in one of 10 German cities likely to cost, based on what its listing shows? The project answers that end to end: from collecting listings to a price-estimation service anyone can try in the browser.</p>
+        <p>What is an apartment for sale in one of <span data-live="cities">10</span> German cities likely to cost, based on what its listing shows? The project answers that end to end: from collecting listings to a price-estimation service anyone can try in the browser.</p>
 
         <h2>The result</h2>
-        <p>Built on 5,000+ scraped listings; on a held-out test set, half of estimates land within ±14% of the asking price (about 19% mean error), or within ±19% when only the city is given. Figures as of Dec 2026; the model retrains weekly.</p>
-        <p>A robots-aware, rate-limited scraper feeds PostgreSQL, a shared feature pipeline trains the model, and a FastAPI service serves predictions behind a web demo. Weekly retraining compares four model types and only switches when one is clearly better, behind a guard that blocks regressions; nightly backups, scrape diagnostics and CI (ruff, pytest, pip-audit, 133 tests) keep it running.</p>
-        <p>Limits: a plain-language model card on the demo states these limits and what the model cannot see (condition, year built, balcony, photos).</p>
+        <p>Built on <span data-live="listings">7,200+</span> scraped listings. Tested on the newest listings, which the model hasn't seen, half of estimates land within ±<span data-live="error">16</span>% of the asking price (about <span data-live="error-mean">22</span>% mean error), or within ±<span data-live="error-city">19</span>% when only the city is given. Every estimate comes with a likely range that held 8 in 10 asking prices in that test. Figures from the <span data-live="date">26 December 2026</span> retrain; the model retrains weekly.</p>
+        <p>A robots-aware, rate-limited scraper feeds PostgreSQL, a shared feature pipeline trains the model, and a FastAPI service serves predictions behind a web demo. Weekly retraining compares four model types and only switches when one is clearly better, behind a guard that blocks regressions; nightly backups, scrape diagnostics and CI (ruff, pytest, pip-audit, 200+ tests) keep it running.</p>
+        <p>Limits: a plain-language model card on the demo states these limits and what the model cannot see (such as the view, the balcony or the photos).</p>
 
         <h2>Tools</h2>
         <ul>
@@ -104,7 +105,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <span>&copy; 2026 Ogan Bayril</span>
+      <span>&copy; <span data-live="year">2026</span> Ogan Bayril</span>
       <ul>
         <li><a href="https://github.com/oganbayril">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/ogan-bayril" rel="me">LinkedIn</a></li>

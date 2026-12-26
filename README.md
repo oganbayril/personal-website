@@ -20,7 +20,7 @@ public/                     what the site serves (= /srv/oganbayril on the serve
   404.html                  shown for any unknown path
   assets/css/style.css      all styles; @font-face, then colour tokens (light + dark)
   assets/fonts/             self-hosted Fraunces + Inter (woff2, OFL licences, README)
-  assets/js/                theme.js (theme switch), copy.js (contact), tour.js (EU video)
+  assets/js/                theme.js (theme switch), live.js (live figures), copy.js (contact), tour.js (EU video)
   assets/img/projects/      screenshots; *-card.webp (+ -400.webp) are the row thumbnails
   assets/video/             EU Power BI tour video and poster
   favicon.svg, favicon.ico, apple-touch-icon.png, icon-*.png, site.webmanifest
@@ -42,6 +42,18 @@ Caddy serves `/cv` from `cv.html` and permanently redirects `/cv.html` to `/cv`
 The header, `<head>` and footer are repeated in every page (there is no build step).
 When you change one, change it in all of them, including `templates/project.html`.
 `grep -rn 'site-nav' public` shows every copy.
+
+## Live figures
+
+`assets/js/live.js` (on every page) fills in what would go stale: the footer year, and the
+Germany real estate numbers (error, listings, cities, retrain date), read from that API's
+`/model` in the visitor's browser. Mark a number with `<span data-live="error">16</span>`;
+the names are in the script. The value in the HTML is the fallback, shown without JavaScript
+or when the API is down. The API allows this from `https://oganbayril.com` only, so a local
+preview shows the fallbacks.
+
+Not covered: `cv.html` (it mirrors the PDF), meta descriptions (link previews don't run
+JavaScript, so they carry no changing numbers) and the screenshots.
 
 ## Design
 

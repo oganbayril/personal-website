@@ -32,6 +32,7 @@
   <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css">
   <script src="/assets/js/theme.js" defer></script>
+  <script src="/assets/js/live.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -76,12 +77,12 @@
         <ul class="work-list">
           <li class="work-row">
             <a class="work-link" href="/projects/germany-real-estate-predictor">
-              <p class="work-figure"><span class="num">±14%</span><span class="num-caption">half of the price estimates land this close to the asking price</span></p>
+              <p class="work-figure"><span class="num">±<span data-live="error">16</span>%</span><span class="num-caption">half of the price estimates land this close to the asking price</span></p>
               <div class="work-text">
                 <h3 class="work-title">Germany real estate predictor</h3>
-                <p>5,000+ listings from 10 cities, a FastAPI service with 133 tests, and weekly retraining that compares four model types.</p>
+                <p><span data-live="listings">7,200+</span> listings from <span data-live="cities">10</span> cities, a FastAPI service with 200+ tests, and weekly retraining that compares four model types.</p>
               </div>
-              <div class="thumb"><img src="/assets/img/projects/germany-real-estate-predictor-card.webp" srcset="/assets/img/projects/germany-real-estate-predictor-card-400.webp 400w, /assets/img/projects/germany-real-estate-predictor-card.webp 600w" sizes="(min-width: 54rem) 300px, calc(100vw - 40px)" alt="The price predictor demo estimating 375.845 € for a flat in Friedrichshain, Berlin." width="600" height="375" loading="lazy"></div>
+              <div class="thumb"><img src="/assets/img/projects/germany-real-estate-predictor-card.webp" srcset="/assets/img/projects/germany-real-estate-predictor-card-400.webp 400w, /assets/img/projects/germany-real-estate-predictor-card.webp 600w" sizes="(min-width: 54rem) 300px, calc(100vw - 40px)" alt="The price predictor demo estimating 438.359 € for a flat in Friedrichshain, Berlin." width="600" height="375" loading="lazy"></div>
             </a>
           </li>
           <li class="work-row">
@@ -163,7 +164,7 @@
             <p class="how-step">Deploy</p>
             <div>
               <p class="how-practice">I test and guard what goes live.</p>
-              <p class="how-where">The <a href="/projects/germany-real-estate-predictor">real-estate service</a> runs CI with ruff, pytest and pip-audit (133 tests), and its weekly retraining only switches models when one is clearly better.</p>
+              <p class="how-where">The <a href="/projects/germany-real-estate-predictor">real-estate service</a> runs CI with ruff, pytest and pip-audit (200+ tests), and its weekly retraining only switches models when one is clearly better.</p>
             </div>
           </li>
           <li>
@@ -185,7 +186,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <span>&copy; 2026 Ogan Bayril</span>
+      <span>&copy; <span data-live="year">2026</span> Ogan Bayril</span>
       <ul>
         <li><a href="https://github.com/oganbayril">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/ogan-bayril" rel="me">LinkedIn</a></li>

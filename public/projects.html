@@ -32,6 +32,7 @@
   <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css">
   <script src="/assets/js/theme.js" defer></script>
+  <script src="/assets/js/live.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -63,10 +64,10 @@
       <ul class="work-list">
         <li class="work-row">
           <div class="work-item">
-            <p class="work-figure"><span class="num">±14%</span><span class="num-caption">half of the price estimates land this close to the asking price</span></p>
+            <p class="work-figure"><span class="num">±<span data-live="error">16</span>%</span><span class="num-caption">half of the price estimates land this close to the asking price</span></p>
             <div class="work-text">
               <h2 class="work-title"><a href="/projects/germany-real-estate-predictor">Germany real estate price predictor</a></h2>
-              <p>Estimates apartment prices in 10 German cities from 5,000+ scraped listings. Half of estimates land within ±14% of the asking price, and the live demo says plainly what the model can't see.</p>
+              <p>Estimates apartment prices in <span data-live="cities">10</span> German cities from <span data-live="listings">7,200+</span> scraped listings. Half of estimates land within ±<span data-live="error">16</span>% of the asking price, and the live demo says plainly what the model can't see.</p>
               <ul class="tags" aria-label="Tools">
                 <li>Python</li>
                 <li>XGBoost</li>
@@ -80,7 +81,7 @@
                 <a href="https://github.com/oganbayril/germany-real-estate-api">Code</a>
               </div>
             </div>
-            <div class="thumb"><img src="/assets/img/projects/germany-real-estate-predictor-card.webp" srcset="/assets/img/projects/germany-real-estate-predictor-card-400.webp 400w, /assets/img/projects/germany-real-estate-predictor-card.webp 600w" sizes="(min-width: 54rem) 300px, calc(100vw - 40px)" alt="Part of the price predictor demo: the Quarter field set to Friedrichshain, the Estimate price button, and the result: 375.845 € (5.011 € per m²), typically within ±14% on held-out data." width="600" height="375"></div>
+            <div class="thumb"><img src="/assets/img/projects/germany-real-estate-predictor-card.webp" srcset="/assets/img/projects/germany-real-estate-predictor-card-400.webp 400w, /assets/img/projects/germany-real-estate-predictor-card.webp 600w" sizes="(min-width: 54rem) 300px, calc(100vw - 40px)" alt="Part of the price predictor demo: the Quarter field set to Friedrichshain, the Estimate price button, and the result: 438.359 € (5.845 € per m²), with the likely asking price below it." width="600" height="375"></div>
           </div>
         </li>
         <li class="work-row">
@@ -181,7 +182,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <span>&copy; 2026 Ogan Bayril</span>
+      <span>&copy; <span data-live="year">2026</span> Ogan Bayril</span>
       <ul>
         <li><a href="https://github.com/oganbayril">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/ogan-bayril" rel="me">LinkedIn</a></li>
