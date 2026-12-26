@@ -113,16 +113,16 @@
         <h3><a href="/projects/germany-real-estate-predictor">Germany Real Estate Price Predictor</a> <span class="cv-tools">| Python · scikit-learn · XGBoost · FastAPI · PostgreSQL</span></h3>
         <p class="cv-meta">Live demo: <a href="https://germany-real-estate.oganbayril.com">germany-real-estate.oganbayril.com</a> · Code: <a href="https://github.com/oganbayril/germany-real-estate-api">github.com/oganbayril/germany-real-estate-api</a></p>
         <ul>
-          <li>Built a price estimator for apartments for sale in 10 German cities: on a held-out test set, half of estimates land within ±14% of the asking price (about 19% mean error), or within ±17% when only the city is given; trained on 3,700+ scraped listings.</li>
+          <li>Built a price estimator for apartments for sale in <span data-live="cities">10</span> German cities: on a held-out test set, half of estimates land within ±<span data-live="error">16</span>% of the asking price (about <span data-live="error-mean">21</span>% mean error), or within ±<span data-live="error-city">19</span>% when only the city is given; trained on <span data-live="listings">7,200+</span> scraped listings.</li>
           <li>Built the full pipeline: a robots-aware, rate-limited scraper feeding PostgreSQL, a shared feature pipeline that trains the model, and a FastAPI service behind a web demo.</li>
           <li>Wrote a plain-language model card on the demo that states these limits and what the model cannot see (condition, year built, balcony, photos).</li>
-          <li>Set up weekly retraining that compares four model types and only switches when one is clearly better, behind a guard that blocks regressions; added nightly backups, scrape diagnostics and CI (ruff, pytest, pip-audit, 130 tests); deployed on my own VPS with automatic HTTPS.</li>
+          <li>Set up weekly retraining that compares four model types and only switches when one is clearly better, behind a guard that blocks regressions; added nightly backups, scrape diagnostics and CI (ruff, pytest, pip-audit, 200+ tests); deployed on my own VPS with automatic HTTPS.</li>
         </ul>
       </div>
 
       <h2>Education</h2>
       <div class="cv-entry">
-        <h3>Mathematics (BSc program, not completed), Marmara University, enrolled 2022</h3>
+        <h3>Mathematics (BSc program, not completed)<span class="cv-plain">, Marmara University, enrolled 2022</span></h3>
       </div>
 
       <h2>Languages</h2>

@@ -1,0 +1,40 @@
+name: Update CV
+
+# The Germany real estate model retrains on Saturday and is done by about 05:10 UTC.
+# This puts its new figures in cv.html and rebuilds the CV PDF. If the figures on the
+# CV didn't change, nothing is committed. The server then picks the PDFs up itself
+# (see setup_cv_timer.sh).
+on:
+  schedule:
+    - cron: "37 8 * * 6"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-cv
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - run: pip install reportlab==5.2.0
+
+      - name: Refresh the figures and rebuild the PDF
+        run: python tools/make-cv.py --refresh
+
+      - name: Commit if anything changed
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "CV: figures from the latest retrain" -- public/cv.html public/cv.pdf public/Ogan_Bayril_CV_EN.pdf
+          git push

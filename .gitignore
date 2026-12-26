@@ -15,6 +15,3 @@ screenshots-raw/
 
 # Deploy target (server host and user); template is deploy.env.example
 deploy.env
-
-# CV variants not linked from the site (ML-ordered); kept locally, never deployed
-cv-variants/
