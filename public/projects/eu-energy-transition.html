@@ -127,12 +127,13 @@
 
       <div class="prose">
         <h2>The question</h2>
-        <p>The EU has built a lot of renewable energy since 2005. Has that made it less dependent on imported energy? And what drives how fast each country's renewable share grows?</p>
+        <p>The EU has built a lot of renewable energy since 2005. Has that made it less dependent on imported energy? And what goes together with a higher renewable share in a country?</p>
 
         <h2>The result</h2>
         <p>Although the EU's renewable share nearly tripled (7.2% to 19.8%) over 19 years, energy import dependency fell by only about 1 percentage point (57.8% to 56.8%), because dependency also depends on nuclear policy, domestic production and total demand.</p>
         <p>The renewable share here is measured against all energy available in the EU. The EU's official figure, 25.2% in 2024, is higher because it is measured against final energy consumption only.</p>
-        <p>A 27-country panel built from the Eurostat REST API was used to train regularised Ridge/Lasso models with expanding-window cross-validation. Most of the growth is a steady rise over time shared across the EU. Beyond that, higher household electricity prices go together with higher renewable shares, while GDP per capita adds little. These are associations: the model does not show what causes what.</p>
+        <p>Germany shows how much the way of counting matters. From 2005 to 2024 it closed all its nuclear plants. Counted as primary energy, which includes all the heat of the reactors, new renewables made up for about 388,000 of the 489,000 GWh lost. Counted as electricity, they more than made up for it: about 221,500 GWh gained against 163,100 GWh lost.</p>
+        <p>A 27-country panel built from the Eurostat REST API was used to train regularised Ridge/Lasso models with expanding-window cross-validation. Most of the growth is a steady rise over time shared across the EU. Beyond that, higher household electricity prices go together with higher renewable shares, while GDP per capita adds little. These are associations: the model does not show what causes what. It gives every country the same trend, so it does not explain why some grow faster than others.</p>
         <p>Delivered as six Jupyter notebooks, a five-page Power BI dashboard (DAX measures, synchronised slicers) and an interactive Streamlit app.</p>
 
         <h2>Tools</h2>
