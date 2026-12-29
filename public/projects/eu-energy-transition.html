@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EU energy transition analysis – Ogan Bayril</title>
-  <meta name="description" content="The EU's renewable share nearly tripled (7.2% to 19.8%), yet import dependency fell only 0.5 points. Power BI dashboard tour, models and code.">
+  <meta name="description" content="The EU's renewable share nearly tripled (7.2% to 19.8%), yet import dependency fell only about 1 point. Power BI dashboard tour, models and code.">
   <link rel="canonical" href="https://oganbayril.com/projects/eu-energy-transition">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
@@ -18,7 +18,7 @@
   <meta property="og:site_name" content="Ogan Bayril">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="EU energy transition analysis – Ogan Bayril">
-  <meta property="og:description" content="The EU's renewable share nearly tripled (7.2% to 19.8%), yet import dependency fell only 0.5 points. Power BI dashboard tour, models and code.">
+  <meta property="og:description" content="The EU's renewable share nearly tripled (7.2% to 19.8%), yet import dependency fell only about 1 point. Power BI dashboard tour, models and code.">
   <meta property="og:url" content="https://oganbayril.com/projects/eu-energy-transition">
   <meta property="og:image" content="https://oganbayril.com/og-image-v2.png">
   <meta property="og:image:width" content="1200">
@@ -62,7 +62,7 @@
       <a class="back" href="/projects">&larr; All projects</a>
 
       <h1>EU energy transition analysis</h1>
-      <p class="lede">Renewable share nearly tripled, yet import dependency fell only 0.5 points. A Power BI dashboard shows how the two moved apart, and Ridge/Lasso models look at what goes with renewable growth.</p>
+      <p class="lede">Renewable share nearly tripled, yet import dependency fell only about 1 point. A Power BI dashboard shows how the two moved apart, and Ridge/Lasso models look at what goes with renewable growth.</p>
 
       <div class="actions">
         <a class="button primary" href="https://github.com/oganbayril/eu-energy-transition-analysis/raw/main/dashboard/eu-energy-transition-analysis.pbix">Download the Power BI file</a>
@@ -81,6 +81,7 @@
         </figure>
 
         <h3>The five pages</h3>
+        <p class="link-note">The Power BI file, the video and these pictures use Eurostat's data of March 2026. Eurostat has since revised some 2024 figures: dependency is now 56.8%, not 57.3%.</p>
         <ul class="gallery">
           <li>
             <figure>
@@ -130,7 +131,8 @@
         <p>The EU has built a lot of renewable energy since 2005. Has that made it less dependent on imported energy? And what drives how fast each country's renewable share grows?</p>
 
         <h2>The result</h2>
-        <p>Although the EU's renewable share nearly tripled (7.2% to 19.8%) over 19 years, energy import dependency fell by only 0.5 percentage points (57.8% to 57.3%), because dependency also depends on nuclear policy, domestic production and total demand.</p>
+        <p>Although the EU's renewable share nearly tripled (7.2% to 19.8%) over 19 years, energy import dependency fell by only about 1 percentage point (57.8% to 56.8%), because dependency also depends on nuclear policy, domestic production and total demand.</p>
+        <p>The renewable share here is measured against all energy available in the EU. The EU's official figure, 25.2% in 2024, is higher because it is measured against final energy consumption only.</p>
         <p>A 27-country panel built from the Eurostat REST API was used to train regularised Ridge/Lasso models with expanding-window cross-validation. Most of the growth is a steady rise over time shared across the EU. Beyond that, higher household electricity prices go together with higher renewable shares, while GDP per capita adds little. These are associations: the model does not show what causes what.</p>
         <p>Delivered as six Jupyter notebooks, a five-page Power BI dashboard (DAX measures, synchronised slicers) and an interactive Streamlit app.</p>
 
