@@ -62,17 +62,16 @@
       <a class="back" href="/projects">&larr; All projects</a>
 
       <h1>EU energy transition analysis</h1>
-      <p class="lede">Renewable share nearly tripled, yet import dependency fell only about 1 point. A Power BI dashboard shows how the two moved apart, and Ridge/Lasso models look at what goes with renewable growth.</p>
+      <p class="lede">Renewable share nearly tripled, yet import dependency fell only about 1 point. An interactive web page and a Power BI dashboard show how the two moved apart, and Ridge/Lasso models look at what goes with renewable growth.</p>
 
       <div class="actions">
-        <a class="button primary" href="https://github.com/oganbayril/eu-energy-transition-analysis/raw/main/dashboard/eu-energy-transition-analysis.pbix">Download the Power BI file</a>
-        <a class="button" href="https://oganbayril-eu-energy-transition-analysis-dashboardapp-stset4.streamlit.app/">Streamlit app</a>
+        <a class="button primary" href="https://eu-energy-transition.oganbayril.com">Live demo</a>
+        <a class="button" href="https://github.com/oganbayril/eu-energy-transition-analysis/raw/main/dashboard/eu-energy-transition-analysis.pbix">Download the Power BI file</a>
         <a class="button" href="https://github.com/oganbayril/eu-energy-transition-analysis">Code on GitHub</a>
       </div>
-      <p class="link-note">Streamlit app: free-tier app, may take about 30 seconds to wake up.</p>
 
       <section class="tour" aria-labelledby="tour-heading">
-        <h2 id="tour-heading">Dashboard tour</h2>
+        <h2 id="tour-heading">Power BI dashboard tour</h2>
         <figure class="tour-video">
           <video src="/assets/video/eu-energy-powerbi-tour.mp4" poster="/assets/video/eu-energy-powerbi-tour-poster.jpg" width="1854" height="1080" autoplay muted playsinline controls aria-label="Screen recording of the Power BI dashboard: Overview, Year-over-year changes, Country comparison, Germany case study and Renewable growth.">
             <a href="/assets/video/eu-energy-powerbi-tour.mp4">Watch the dashboard tour (MP4, 1.7 MB)</a>
@@ -134,20 +133,21 @@
         <p>The renewable share here is measured against all energy available in the EU. The EU's official figure, 25.2% in 2024, is higher because it is measured against final energy consumption only.</p>
         <p>Germany shows how much the way of counting matters. From 2005 to 2024 it closed all its nuclear plants. Counted as primary energy, which includes all the heat of the reactors, new renewables made up for about 388,000 of the 489,000 GWh lost. Counted as electricity, they more than made up for it: about 221,500 GWh gained against 163,100 GWh lost.</p>
         <p>A 27-country panel built from the Eurostat REST API was used to train regularised Ridge/Lasso models with expanding-window cross-validation. Most of the growth is a steady rise over time shared across the EU. Beyond that, higher household electricity prices go together with higher renewable shares, while GDP per capita adds little. These are associations: the model does not show what causes what. It gives every country the same trend, so it does not explain why some grow faster than others.</p>
-        <p>Delivered as six Jupyter notebooks, a five-page Power BI dashboard (DAX measures, synchronised slicers) and an interactive Streamlit app.</p>
+        <p>Delivered as six Jupyter notebooks, a five-page Power BI dashboard (DAX measures, synchronised slicers) and an interactive web page.</p>
 
         <h2>Tools</h2>
         <ul>
           <li>Python, Pandas and SQL: cleaning and the 27-country panel</li>
           <li>scikit-learn: Ridge/Lasso models with expanding-window cross-validation</li>
-          <li>Plotly and Streamlit: the interactive app; Power BI (DAX): the five-page dashboard</li>
+          <li>Plotly: the interactive charts; Power BI (DAX): the five-page dashboard</li>
+          <li>HTML, CSS and JavaScript: the web page, built by a Python script</li>
           <li>Data: Eurostat API: <a href="https://ec.europa.eu/eurostat/databrowser/product/view/nrg_bal_c">energy balances (nrg_bal_c)</a>, <a href="https://ec.europa.eu/eurostat/databrowser/product/view/nama_10_pc">GDP per capita (nama_10_pc)</a>, <a href="https://ec.europa.eu/eurostat/databrowser/product/view/nrg_pc_204">household electricity prices (nrg_pc_204)</a></li>
-          <li>Hosting: Streamlit Community Cloud (the Power BI file is in the repo)</li>
+          <li>Hosting: my own VPS with HTTPS (the Power BI file is in the repo)</li>
         </ul>
 
         <h2>Links</h2>
         <ul>
-          <li>Streamlit app: <a href="https://oganbayril-eu-energy-transition-analysis-dashboardapp-stset4.streamlit.app/">https://oganbayril-eu-energy-transition-analysis-dashboardapp-stset4.streamlit.app/</a> (free-tier app, may take about 30 seconds to wake up)</li>
+          <li>Live demo: <a href="https://eu-energy-transition.oganbayril.com">https://eu-energy-transition.oganbayril.com</a></li>
           <li>Code: <a href="https://github.com/oganbayril/eu-energy-transition-analysis">github.com/oganbayril/eu-energy-transition-analysis</a></li>
           <li>Power BI file: <a href="https://github.com/oganbayril/eu-energy-transition-analysis/raw/main/dashboard/eu-energy-transition-analysis.pbix">eu-energy-transition-analysis.pbix</a> (opens in Power BI Desktop)</li>
         </ul>

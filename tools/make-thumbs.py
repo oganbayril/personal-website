@@ -20,8 +20,6 @@ so a crop can be checked against the original.
 Card sizes are fixed (the srcset/width/height in index.html and projects.html use them):
 if you change WIDTH below, update those attributes too. Text in the cards (chart values)
 comes from the live app, so update alt text when it changes.
-Streamlit apps on the free tier sleep: the script presses the wake button and waits
-(up to 5 minutes).
 
 Browser: set OG_BROWSER to the executable if it is not in a standard location
 (same variable as tools/make-og.py). Standard library + Pillow only: the browser is
@@ -61,9 +59,6 @@ LIGHT = "[...document.querySelectorAll('button')].find(e => e.textContent.trim()
 RECT = "(s => { const r = document.querySelector(s).getBoundingClientRect(); return {x: r.left, y: r.top, w: r.width, h: r.height, b: r.bottom, r: r.right}; })"
 PLOT = f"(() => {{ const p = {RECT}('.js-plotly-plot'); return [p.x, p.b - p.w * 676 / 1200, p.w, p.w * 676 / 1200]; }})()"
 PLOTLY_MAP = "document.querySelectorAll('path.choroplethlocation').length > 10"
-STREAMLIT = ("document.querySelector('[data-testid=stAppViewContainer]') && "
-             "document.querySelectorAll('.js-plotly-plot').length > 0")
-
 PROJECTS = {
     # Main page with an estimate: Berlin, 75 m2, 3 rooms, floor 2, energy class C,
     # Friedrichshain. Crop: from the Quarter field down to the model line.
@@ -116,37 +111,32 @@ PROJECTS = {
     # Map of applications TO Turkey with the year slider moved to 2015, the peak; the crop
     # is centred on Turkey and the Middle East.
     "turkey-asylum": dict(
-        url="https://turkey-asylum-analysis-97r3muw7kmhy7iycvs4fyn.streamlit.app/~/+/",
-        viewport=(1280, 2600), streamlit=True, ready=STREAMLIT,
-        click="""(() => { const t = [...document.querySelectorAll('.js-plotly-plot .slider-container text')];
-                   const g = y => t.find(e => e.textContent.trim() === y).getBoundingClientRect();
-                   const rail = document.querySelector('.js-plotly-plot .slider-rail-rect').getBoundingClientRect();
-                   const a = g('2014'), c = g('2016');
-                   return [(a.left + a.right + c.left + c.right) / 4, rail.top + rail.height / 2]; })()""",
-        check="[...document.querySelectorAll('.js-plotly-plot .slider-container text')].some(e => e.textContent === 'Year=2015')",
-        crop=f"(() => {{ const g = {RECT}('.js-plotly-plot .geolayer'); return [g.x + 94, g.y, g.h * {RATIO}, g.h]; }})()",
+        url="https://turkey-asylum.oganbayril.com",
+        viewport=(1280, 2600), ready=PLOTLY_MAP, setup=LIGHT,
+        click="""(() => { const r = [...document.querySelectorAll('#map-to .slider-container text')]
+                     .find(e => e.textContent.trim() === '2015').getBoundingClientRect();
+                   const rail = document.querySelector('#map-to .slider-rail-rect').getBoundingClientRect();
+                   return [(r.left + r.right) / 2, rail.top + rail.height / 2]; })()""",
+        check="[...document.querySelectorAll('#map-to .slider-container text')].some(e => e.textContent === 'Year: 2015')",
+        crop=f"(() => {{ const g = {RECT}('#map-to .geolayer'); return [g.x + 94, g.y, g.h * {RATIO}, g.h]; }})()",
         width=640, quality=(90, 90),
     ),
-    # Streamlit app, tab "5 · Country Archetypes": the Renewable Share and Energy
-    # Dependency Rate charts only. Below 1280 px Plotly clips the right chart's title; at
-    # 1280 the pair is about 2.5:1, so a 16:10 box is taller than the charts.
-    # The rest of the tab (heading, Denmark note, third chart) is made invisible
-    # (visibility: hidden, layout unchanged) so that margin shows plain paper, and the
-    # charts are centred in it. The two charts themselves are not touched.
+    # Topic "Country Archetypes": the Renewable Share and Energy Dependency Rate charts only,
+    # at the narrowest width that still shows them side by side. The pair is about 2:1, so a
+    # 16:10 box is taller than the charts: the rest of the page is made invisible (layout
+    # unchanged) so that margin shows plain paper, and the charts are centred in it.
     "eu-energy-transition": dict(
-        url="https://oganbayril-eu-energy-transition-analysis-dashboardapp-stset4.streamlit.app/~/+/",
-        viewport=(1280, 2600), streamlit=True, ready=STREAMLIT,
-        setup="[...document.querySelectorAll('[role=tab]')].find(t => t.innerText.includes('Archetypes')).click()",
+        url="https://eu-energy-transition.oganbayril.com",
+        viewport=(990, 1700), ready="document.querySelectorAll('.js-plotly-plot').length > 0",
+        setup=LIGHT + "; document.querySelector('[data-topic-button=archetypes]').click()",
         crop=f"""(() => {{
-                 const panel = [...document.querySelectorAll('[role=tabpanel]')].find(e => e.offsetParent);
-                 const plots = [...panel.querySelectorAll('.js-plotly-plot')]
-                   .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top || a.getBoundingClientRect().left - b.getBoundingClientRect().left);
-                 const keep = plots.slice(0, 2);
-                 panel.querySelectorAll('[data-testid=stElementContainer], .element-container')
-                   .forEach(e => {{ if (!keep.some(k => e.contains(k))) e.style.visibility = 'hidden'; }});
+                 const topic = document.getElementById('topic-archetypes');
+                 const keep = [...[...topic.querySelectorAll('h4')].slice(0, 2), ...[...topic.querySelectorAll('.js-plotly-plot')].slice(0, 2)];
+                 document.body.style.visibility = 'hidden';
+                 keep.forEach(e => {{ e.style.visibility = 'visible'; }});
                  const p = keep.map(e => e.getBoundingClientRect());
-                 const x0 = Math.min(p[0].left, p[1].left) - 12, x1 = Math.max(p[0].right, p[1].right) + 12;
-                 const y0 = Math.min(p[0].top, p[1].top), y1 = Math.max(p[0].bottom, p[1].bottom);
+                 const x0 = Math.min(...p.map(r => r.left)) - 12, x1 = Math.max(...p.map(r => r.right)) + 12;
+                 const y0 = Math.min(...p.map(r => r.top)), y1 = Math.max(...p.map(r => r.bottom));
                  const w = x1 - x0, h = w / {RATIO};
                  return [x0, y0 - (h - (y1 - y0)) / 2, w, h]; }})()""",
         width=800, quality=(70, 75),
@@ -287,38 +277,15 @@ class Browser:
 
 # --- capture and export --------------------------------------------------------------------------
 
-def wake(b, slug, spec):
-    """Open a Streamlit app, first waking it if it sleeps. The wake button is on the public
-    page only; the bare app (/~/+/, used for the picture) answers 400 until it is awake."""
-    b.call("Page.navigate", url=spec["url"].removesuffix("~/+/"))
-    b.wait("document.readyState === 'complete' && document.body.innerText.trim()", 60)
-    time.sleep(3)
-    if b.js("/gone to sleep/.test(document.body.innerText)"):
-        print(f"  {slug}: app is asleep, waking it (can take a few minutes)", flush=True)
-        b.js("[...document.querySelectorAll('button')].find(e => /back up/i.test(e.textContent)).click()")
-        time.sleep(10)
-    end = time.time() + 300
-    while True:
-        b.call("Page.navigate", url=spec["url"])
-        try:
-            return b.wait(spec["ready"], 30)
-        except TimeoutError:
-            if time.time() > end:
-                raise
-
-
 def capture(b, slug, spec):
     w, h = spec["viewport"]
     b.call("Emulation.setDeviceMetricsOverride", width=w, height=h, deviceScaleFactor=DPR, mobile=False)
     b.call("Emulation.setEmulatedMedia", features=[{"name": "prefers-color-scheme", "value": "light"}])
-    if spec.get("streamlit"):
-        wake(b, slug, spec)
-    else:
-        b.call("Page.navigate", url=spec["url"])
-        b.wait("document.readyState === 'complete'", 60)
-        time.sleep(2)
-        b.wait(spec["ready"], 90)
-    time.sleep(5 if spec.get("streamlit") else 2)
+    b.call("Page.navigate", url=spec["url"])
+    b.wait("document.readyState === 'complete'", 60)
+    time.sleep(2)
+    b.wait(spec["ready"], 90)
+    time.sleep(2)
     if spec.get("setup"):
         b.js(spec["setup"])
         time.sleep(6)

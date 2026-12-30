@@ -139,8 +139,6 @@ Still to provide:
   URL, so after changing it bump the version in the file name, `tools/make-og.py` and every
   `og:image` / `twitter:image` tag (see the note at the top of `tools/make-og.py`).
 - The project titles are working titles taken from the repo names. Confirm or change them.
-- `eu-energy-transition`: the live demo link is the Streamlit URL from that repo's
-  README. Check that it is still up.
 
 ## Add a project
 
