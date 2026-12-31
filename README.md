@@ -113,7 +113,7 @@ It opens each app in headless Edge/Chrome in light theme, sets the state listed 
 script (Germany: a filled-in estimate; Turkey: the 2015 map; EU: the Country Archetypes
 charts), crops a 16:10 box and writes the card and the 400w copy at the sizes the pages'
 `srcset` expects. Raw screenshots go to `screenshots-raw/thumbs-<date>/` (git-ignored).
-For Germany, Typical and Food it also retakes the large image on the project page.
+For Germany, Typical, Food and Turkey it also retakes the large image on the project page.
 
 The Germany images are retaken every Saturday with the CV (see "The CV"), so no alt text or
 caption quotes the price in them. The other projects only change when you update them.

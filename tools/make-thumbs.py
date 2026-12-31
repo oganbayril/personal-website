@@ -1,5 +1,5 @@
 """Regenerate the project-row thumbnails (<slug>-card.webp + <slug>-card-400.webp) from the LIVE apps,
-and for Germany, Typical and Food also the large image on the project page (<slug>.png).
+and for Germany, Typical, Food and Turkey also the large image on the project page (<slug>.png).
 
     pip install pillow
     python tools/make-thumbs.py                 all five projects
@@ -53,7 +53,8 @@ RATIO = 16 / 10  # every card is 16:10 (.thumb has aspect-ratio: 16 / 10)
 # url, viewport (CSS px), ready (JS that must turn true before setup), setup (JS, may be
 # async), done (optional JS that must turn true after setup), crop (JS returning [x, y, w, h] in CSS px), output width,
 # WebP quality for the card and for the 400w copy (picked to keep files near 5-20 KB).
-# page (optional): the project page's large image: setup (JS), crop (JS), size of the PNG.
+# page (optional): the project page's large image: setup (JS), crop (JS), size of the PNG,
+# webp (optional): quality of a WebP copy, for a page that shows that and links to the PNG.
 
 LIGHT = "[...document.querySelectorAll('button')].find(e => e.textContent.trim().toLowerCase() === 'light').click()"
 RECT = "(s => { const r = document.querySelector(s).getBoundingClientRect(); return {x: r.left, y: r.top, w: r.width, h: r.height, b: r.bottom, r: r.right}; })"
@@ -72,7 +73,6 @@ PROJECTS = {
             const until = async f => { for (let i = 0; i < 50 && !f(); i++) await new Promise(r => setTimeout(r, 200)); };
             const has = (id, v) => [...document.getElementById(id).options].some(o => o.value === v);
             set('city', 'berlin'); set('area', '75'); set('rooms', '3'); set('floor', '2'); set('energy', 'C');
-            await until(() => has('district', 'Friedrichshain-Kreuzberg')); set('district', 'Friedrichshain-Kreuzberg');
             await until(() => has('quarter', 'Friedrichshain')); set('quarter', 'Friedrichshain');
             [...document.querySelectorAll('button')].find(e => /estimate/i.test(e.textContent)).click();
           })()""",
@@ -80,10 +80,10 @@ PROJECTS = {
         done="/€/.test(document.body.innerText.split('Estimate price')[1] || '')",
         crop=f"(() => {{ const q = {RECT}('label[for=quarter]'); return [0, q.y - 18, 600, 375]; }})()",
         width=600, quality=(85, 80),
-        # The whole form and result, ending just under the model line. Always 1111 high: if the
+        # The whole form and result, ending just under the model line. Always 1029 high: if the
         # form grows, the top (theme switch) is cut, never the result.
-        page=dict(crop=f"(() => {{ const n = {RECT}('#note'); return [0, Math.max(0, n.b + 13 - 1111), 600, 1111]; }})()",
-                  size=(600, 1111)),
+        page=dict(crop=f"(() => {{ const n = {RECT}('#note'); return [0, Math.max(0, n.b + 13 - 1029), 600, 1029]; }})()",
+                  size=(600, 1029)),
     ),
     # Default view (World, tiers, latest year), framed with its toggles, legend and slider:
     # a map-only 16:10 crop either loses the Americas or cuts through the legend.
@@ -120,6 +120,9 @@ PROJECTS = {
         check="[...document.querySelectorAll('#map-to .slider-container text')].some(e => e.textContent === 'Year: 2015')",
         crop=f"(() => {{ const g = {RECT}('#map-to .geolayer'); return [g.x + 94, g.y, g.h * {RATIO}, g.h]; }})()",
         width=640, quality=(90, 90),
+        # from the map's title down to its year slider
+        page=dict(crop=f"(() => {{ const t = {RECT}('#title-to'); return [t.x - 20, t.y - 12, t.w + 40, (t.w + 40) * 720 / 1200]; }})()",
+                  size=(1200, 720), webp=85),
     ),
     # Topic "Country Archetypes": the Renewable Share and Energy Dependency Rate charts only,
     # at the narrowest width that still shows them side by side. The pair is about 2:1, so a
@@ -327,6 +330,8 @@ def export_page(slug, page, png, box, out):
     img = cropped(png, box).resize(page["size"], Image.LANCZOS)
     img.quantize(256, dither=Image.Dither.NONE).save(path, optimize=True)
     print(f"  {path.name:48} {img.width}x{img.height}       {path.stat().st_size / 1024:.1f} KB")
+    if page.get("webp"):
+        img.save(path.with_suffix(".webp"), "WEBP", quality=page["webp"], method=6)
 
 
 def export(slug, spec, png, box, out):
