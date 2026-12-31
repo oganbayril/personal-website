@@ -22,7 +22,7 @@
 
   var FIGURES = {
     error: function (m) { return percent(m.metrics.holdout.median_ape_pct); },
-    "error-city": function (m) { return percent(m.metrics.holdout_city_only.median_ape_pct); },
+    "error-city": function (m) { return percent(m.metrics.holdout_city_only_no_details.median_ape_pct); },
     "error-mean": function (m) { return percent(m.metrics.holdout.mape_pct); },
     listings: function (m) {
       if (!(m.n_rows_total >= 1000)) throw new Error("implausible listing count");

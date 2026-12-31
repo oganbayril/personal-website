@@ -64,7 +64,7 @@ def figures(model):
         raise ValueError("no cities")
     return {
         "error": percent(metrics["holdout"]["median_ape_pct"]),
-        "error-city": percent(metrics["holdout_city_only"]["median_ape_pct"]),
+        "error-city": percent(metrics["holdout_city_only_no_details"]["median_ape_pct"]),
         "error-mean": percent(metrics["holdout"]["mape_pct"]),
         "listings": f"{rows // 100 * 100:,}+",
         "cities": str(len(cities)),
